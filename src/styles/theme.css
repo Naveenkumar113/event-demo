@@ -112,7 +112,8 @@ h4,
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
   box-shadow: 0 4px 12px rgba(194, 89, 63, 0.28);
   flex-shrink: 0;
 }

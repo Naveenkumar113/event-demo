@@ -1,10 +1,10 @@
 export const BRAND_INFO = {
-  name: 'UTSAV EVENTS & CATERING',
+  name: 'NK EVENTS & CATERING',
   studio: 'Naveen Designs',
   whatsappNumber: '919344896035',
   displayPhone: '+91 93448 96035',
-  email: 'celebrations@utsavevents.in',
-  upiId: 'naveendesigns.utsav@okicici',
+  email: 'celebrations@nkevents.in',
+  upiId: 'naveendesigns.nk@okicici',
   serviceCities: ['Chennai', 'Trichy', 'Thanjavur', 'Coimbatore'],
 };
 
@@ -218,7 +218,7 @@ export const THAI_SEASON_MONTHS = [
 
 export const CLIENT_PROJECTS = [
   {
-    bookingId: 'UTSAV-2027-0118',
+    bookingId: 'NK-2027-0118',
     coupleName: 'Ananya & Karthik Sundaram',
     venue: 'Sri Kapaleeshwarar Heritage Mandapam, Chennai',
     eventDate: '18 January 2027 (Thai Muhurtham)',
@@ -260,7 +260,7 @@ export const CLIENT_PROJECTS = [
     },
   },
   {
-    bookingId: 'UTSAV-2027-0211',
+    bookingId: 'NK-2027-0211',
     coupleName: 'Meenakshi & Vikramaditya Rao',
     venue: 'Kaveri Courtyard Pavilion, Trichy',
     eventDate: '11 February 2027 (Thai / Maasi)',
