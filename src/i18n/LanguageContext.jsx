@@ -19,6 +19,11 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    const activeStrings = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    document.title =
+      lang === 'ta'
+        ? `${activeStrings.brand.name} | நவீன் டிசைன்ஸ்`
+        : `${activeStrings.brand.name} | South Indian Weddings by Naveen Designs`;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
