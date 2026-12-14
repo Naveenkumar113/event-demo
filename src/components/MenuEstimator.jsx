@@ -12,9 +12,11 @@ import {
 import { SESSIONS, ESTIMATOR_ITEMS } from '../data/eventData';
 import { formatINR, buildWhatsAppQuoteUrl } from '../utils/formatters';
 import { handleImageError } from '../utils/assetFallback';
+import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
 export default function MenuEstimator({ selectedDate, onClearDate }) {
+  const { t } = useLanguage();
   const [guestCount, setGuestCount] = useState(450);
   const [activeSessionId, setActiveSessionId] = useState('wedding-feast-lunch');
   const [selectedItemIds, setSelectedItemIds] = useState(() =>
@@ -25,6 +27,17 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
     () => SESSIONS.find((s) => s.id === activeSessionId) || SESSIONS[1],
     [activeSessionId]
   );
+
+  const activeSessionLocale = t.estimator.sessions[activeSession.id];
+
+  const selectedDateLabels = useMemo(() => {
+    if (!selectedDate) return null;
+    const monthMeta = t.calendar.months[selectedDate.monthId];
+    return {
+      formatted: `${selectedDate.day} ${monthMeta.name} (${monthMeta.tamilMonth})`,
+      short: `${selectedDate.day} ${monthMeta.short} 2027`,
+    };
+  }, [selectedDate, t]);
 
   const toggleItem = (id) => {
     setSelectedItemIds((prev) =>
@@ -61,16 +74,22 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
       };
     }, [selectedItemIds, guestCount, activeSession]);
 
+  const selectedItemTitles = useMemo(
+    () => selectedItems.map((item) => t.estimator.items[item.id]?.title || item.title),
+    [selectedItems, t]
+  );
+
   const whatsappHref = useMemo(
     () =>
       buildWhatsAppQuoteUrl({
         guestCount,
-        sessionLabel: `${activeSession.label} (${activeSession.timing})`,
-        selectedItems,
+        sessionLabel: `${activeSessionLocale.label} (${activeSessionLocale.timing})`,
+        selectedItemTitles,
         estimatedTotal: grandTotal,
-        selectedDateLabel: selectedDate?.formattedLabel,
+        selectedDateLabel: selectedDateLabels?.formatted,
+        whatsappStrings: t.whatsapp,
       }),
-    [guestCount, activeSession, selectedItems, grandTotal, selectedDate]
+    [guestCount, activeSessionLocale, selectedItemTitles, grandTotal, selectedDateLabels, t.whatsapp]
   );
 
   return (
@@ -79,16 +98,13 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
         <RevealBlock className="mb-4 pb-2">
           <span className="section-kicker mb-2">
             <Sparkles size={14} />
-            Interactive Menu &amp; Budget Estimator
+            {t.estimator.kicker}
           </span>
-          <h2 className="section-title mb-2">Plan Your Feast &amp; Celebration Budget</h2>
-          <p className="section-subtitle mb-0">
-            Select your muhurtham session, adjust guest count, and customize catering, mandap decor,
-            and photography packages for an instant Indian Rupee estimate.
-          </p>
+          <h2 className="section-title mb-2">{t.estimator.title}</h2>
+          <p className="section-subtitle mb-0">{t.estimator.subtitle}</p>
         </RevealBlock>
 
-        {selectedDate && (
+        {selectedDate && selectedDateLabels && (
           <div
             className="alert d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 rounded-4"
             style={{
@@ -100,8 +116,8 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
             <div className="d-flex align-items-center gap-2">
               <CalendarCheck size={18} style={{ color: 'var(--terracotta)' }} />
               <span>
-                <strong>Selected Date Included in Quote:</strong> {selectedDate.formattedLabel}
-                {selectedDate.isAuspicious ? ' (Auspicious Muhurtham)' : ''}
+                <strong>{t.estimator.dateBannerLabel}</strong> {selectedDateLabels.formatted}{' '}
+                {selectedDate.isAuspicious ? t.estimator.auspiciousTag : ''}
               </span>
             </div>
             <button
@@ -109,7 +125,7 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
               className="btn btn-sm btn-outline-dark rounded-pill px-3"
               onClick={onClearDate}
             >
-              Change Date
+              {t.estimator.changeDateBtn}
             </button>
           </div>
         )}
@@ -122,10 +138,10 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                 <div>
                   <label htmlFor="guest-count-range" className="fw-bold d-flex align-items-center gap-2 mb-1">
                     <Users size={18} style={{ color: 'var(--terracotta)' }} />
-                    Expected Guest Count
+                    {t.estimator.guestLabel}
                   </label>
                   <div className="small" style={{ color: 'var(--sandalwood-muted)' }}>
-                    Slide or step between 100 and 2,000 guests
+                    {t.estimator.guestHint}
                   </div>
                 </div>
 
@@ -133,7 +149,7 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                   <button
                     type="button"
                     className="stepper-btn"
-                    aria-label="Decrease guests by 50"
+                    aria-label={t.estimator.decreaseGuestsAria}
                     onClick={() => adjustGuests(-50)}
                     disabled={guestCount <= 100}
                   >
@@ -142,17 +158,17 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                   <div
                     className="px-3 py-1 rounded-pill fw-bold text-center"
                     style={{
-                      minWidth: 118,
+                      minWidth: 124,
                       backgroundColor: 'var(--marigold-soft)',
                       border: '1px solid rgba(184, 134, 11, 0.35)',
                     }}
                   >
-                    {guestCount.toLocaleString('en-IN')} Guests
+                    {guestCount.toLocaleString('en-IN')} {t.estimator.guestsUnit}
                   </div>
                   <button
                     type="button"
                     className="stepper-btn"
-                    aria-label="Increase guests by 50"
+                    aria-label={t.estimator.increaseGuestsAria}
                     onClick={() => adjustGuests(50)}
                     disabled={guestCount >= 2000}
                   >
@@ -180,10 +196,11 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
               </div>
 
               {/* Session Switcher */}
-              <div className="fw-bold mb-2">Choose Wedding Session</div>
+              <div className="fw-bold mb-2">{t.estimator.chooseSession}</div>
               <div className="d-flex flex-wrap gap-2">
                 {SESSIONS.map((session) => {
                   const isActive = session.id === activeSessionId;
+                  const sText = t.estimator.sessions[session.id];
                   return (
                     <button
                       key={session.id}
@@ -193,13 +210,13 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                       aria-pressed={isActive}
                     >
                       <div className="fw-bold small" style={{ color: 'var(--espresso)' }}>
-                        {session.label}
+                        {sText.label}
                       </div>
                       <div className="small fw-semibold" style={{ color: 'var(--terracotta)', fontSize: '0.76rem' }}>
-                        {session.timing}
+                        {sText.timing}
                       </div>
                       <div className="small mt-1" style={{ color: 'var(--sandalwood-muted)', fontSize: '0.75rem' }}>
-                        {session.tagline}
+                        {sText.tagline}
                       </div>
                     </button>
                   );
@@ -211,6 +228,7 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
             <div className="row g-3">
               {ESTIMATOR_ITEMS.map((item, idx) => {
                 const isSelected = selectedItemIds.includes(item.id);
+                const itemText = t.estimator.items[item.id];
                 const effectivePerGuest =
                   item.pricingType === 'per_guest'
                     ? Math.round(item.rate * activeSession.baseMultiplier)
@@ -235,7 +253,7 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                         <div className="position-relative">
                           <img
                             src={item.image}
-                            alt={item.title}
+                            alt={itemText.title}
                             className="estimator-thumb"
                             onError={(e) => handleImageError(e, item.image)}
                           />
@@ -249,11 +267,11 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                           >
                             {isSelected ? (
                               <span className="d-inline-flex align-items-center gap-1">
-                                <CheckCircle2 size={13} /> Added
+                                <CheckCircle2 size={13} /> {t.estimator.addedBadge}
                               </span>
                             ) : (
                               <span className="d-inline-flex align-items-center gap-1">
-                                <Circle size={13} /> Add
+                                <Circle size={13} /> {t.estimator.addBadge}
                               </span>
                             )}
                           </span>
@@ -261,10 +279,10 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
 
                         <div className="p-3 d-flex flex-column flex-grow-1">
                           <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
-                            <h3 className="h6 fw-bold mb-0">{item.title}</h3>
+                            <h3 className="h6 fw-bold mb-0">{itemText.title}</h3>
                           </div>
                           <p className="small mb-3 flex-grow-1" style={{ color: 'var(--sandalwood-muted)' }}>
-                            {item.description}
+                            {itemText.description}
                           </p>
                           <div
                             className="d-flex justify-content-between align-items-center pt-2 border-top"
@@ -272,8 +290,8 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                           >
                             <span className="small fw-semibold" style={{ color: 'var(--antique-brass)' }}>
                               {item.pricingType === 'per_guest'
-                                ? `${formatINR(effectivePerGuest)} / guest`
-                                : `${formatINR(effectivePerGuest)} flat`}
+                                ? `${formatINR(effectivePerGuest)} ${t.estimator.perGuestUnit}`
+                                : `${formatINR(effectivePerGuest)} (${t.estimator.flatPackageUnit})`}
                             </span>
                             <span className="small fw-bold" style={{ color: 'var(--espresso)' }}>
                               {item.pricingType === 'per_guest'
@@ -293,13 +311,13 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
           {/* Live Summary Card */}
           <div className="col-lg-4">
             <RevealBlock className="silk-card p-4 position-sticky" style={{ top: '5.5rem' }}>
-              <div className="d-flex justify-content-between align-items-center mb-3">
-                <h3 className="h5 fw-bold mb-0">Live Celebration Quote</h3>
+              <div className="d-flex justify-content-between align-items-center mb-3 gap-2">
+                <h3 className="h5 fw-bold mb-0">{t.estimator.summaryTitle}</h3>
                 <span
-                  className="badge rounded-pill px-3 py-1"
+                  className="badge rounded-pill px-3 py-1 flex-shrink-0"
                   style={{ backgroundColor: 'var(--marigold-soft)', color: 'var(--antique-brass)' }}
                 >
-                  {selectedItems.length} selected
+                  {selectedItems.length} {t.estimator.selectedBadgeSuffix}
                 </span>
               </div>
 
@@ -308,34 +326,35 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                 style={{ backgroundColor: 'var(--ivory-cream)', border: '1px solid var(--border-warm)' }}
               >
                 <div className="small" style={{ color: 'var(--sandalwood-muted)' }}>
-                  Estimated Total Investment
+                  {t.estimator.totalInvestmentLabel}
                 </div>
                 <div className="display-6 fw-bold font-display my-1" style={{ color: 'var(--terracotta)' }}>
                   {formatINR(grandTotal)}
                 </div>
                 <div className="small fw-semibold" style={{ color: 'var(--espresso)' }}>
-                  Approx. {formatINR(perPlateEffective)} overall per guest ({guestCount} guests)
+                  {t.estimator.approxPerGuestPrefix} {formatINR(perPlateEffective)}{' '}
+                  {t.estimator.approxPerGuestMid} ({guestCount} {t.estimator.guestsUnit})
                 </div>
               </div>
 
               <div className="small mb-3">
-                <div className="d-flex justify-content-between py-1">
-                  <span style={{ color: 'var(--sandalwood-muted)' }}>Session</span>
-                  <span className="fw-semibold text-end">{activeSession.label}</span>
+                <div className="d-flex justify-content-between py-1 gap-2">
+                  <span style={{ color: 'var(--sandalwood-muted)' }}>{t.estimator.sessionRow}</span>
+                  <span className="fw-semibold text-end">{activeSessionLocale.label}</span>
                 </div>
-                <div className="d-flex justify-content-between py-1">
-                  <span style={{ color: 'var(--sandalwood-muted)' }}>Catering &amp; Counters</span>
+                <div className="d-flex justify-content-between py-1 gap-2">
+                  <span style={{ color: 'var(--sandalwood-muted)' }}>{t.estimator.cateringRow}</span>
                   <span className="fw-semibold">{formatINR(perGuestTotal)}</span>
                 </div>
-                <div className="d-flex justify-content-between py-1">
-                  <span style={{ color: 'var(--sandalwood-muted)' }}>Decor &amp; Photo Packages</span>
+                <div className="d-flex justify-content-between py-1 gap-2">
+                  <span style={{ color: 'var(--sandalwood-muted)' }}>{t.estimator.decorPhotoRow}</span>
                   <span className="fw-semibold">{formatINR(flatPackageTotal)}</span>
                 </div>
-                {selectedDate && (
-                  <div className="d-flex justify-content-between py-1">
-                    <span style={{ color: 'var(--sandalwood-muted)' }}>Preferred Date</span>
+                {selectedDateLabels && (
+                  <div className="d-flex justify-content-between py-1 gap-2">
+                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.estimator.preferredDateRow}</span>
                     <span className="fw-semibold" style={{ color: 'var(--terracotta)' }}>
-                      {selectedDate.shortLabel}
+                      {selectedDateLabels.short}
                     </span>
                   </div>
                 )}
@@ -344,15 +363,15 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
               <hr style={{ borderColor: 'var(--border-warm)' }} />
 
               <div className="mb-3">
-                <div className="small fw-bold mb-2">Included Selections</div>
+                <div className="small fw-bold mb-2">{t.estimator.includedHeading}</div>
                 {selectedItems.length === 0 ? (
-                  <div className="small text-muted">Select at least one service card to build your estimate.</div>
+                  <div className="small text-muted">{t.estimator.emptySelectionHint}</div>
                 ) : (
                   <ul className="list-unstyled small mb-0 d-flex flex-column gap-1">
                     {selectedItems.map((item) => (
                       <li key={item.id} className="d-flex align-items-center gap-2">
                         <CheckCircle2 size={14} style={{ color: 'var(--leaf-green)', flexShrink: 0 }} />
-                        <span>{item.title}</span>
+                        <span>{t.estimator.items[item.id]?.title || item.title}</span>
                       </li>
                     ))}
                   </ul>
@@ -366,10 +385,10 @@ export default function MenuEstimator({ selectedDate, onClearDate }) {
                 className="btn btn-whatsapp w-100 d-inline-flex align-items-center justify-content-center gap-2"
               >
                 <MessageCircle size={18} />
-                <span>Send Quote on WhatsApp</span>
+                <span>{t.estimator.whatsappBtn}</span>
               </a>
               <div className="text-center small mt-2" style={{ color: 'var(--sandalwood-muted)', fontSize: '0.76rem' }}>
-                Pre-fills guest count, selected menu &amp; {formatINR(grandTotal)} estimate
+                {t.estimator.whatsappHintPrefix} {formatINR(grandTotal)} {t.estimator.whatsappHintSuffix}
               </div>
             </RevealBlock>
           </div>

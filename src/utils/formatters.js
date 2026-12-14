@@ -11,29 +11,31 @@ export function formatINR(amount) {
 export function buildWhatsAppQuoteUrl({
   guestCount,
   sessionLabel,
-  selectedItems,
+  selectedItemTitles,
   estimatedTotal,
   selectedDateLabel,
+  whatsappStrings,
 }) {
+  const w = whatsappStrings;
   const itemLines =
-    selectedItems.length > 0
-      ? selectedItems.map((item) => `• ${item.title}`).join('\n')
-      : '• Custom Package Inquiry';
+    selectedItemTitles.length > 0
+      ? selectedItemTitles.map((title) => `• ${title}`).join('\n')
+      : `• ${w.customInquiry}`;
 
   const lines = [
-    `Namaskaram ${BRAND_INFO.name}!`,
-    `I would like a personalized wedding quote:`,
-    ``,
-    `📅 Preferred Date: ${selectedDateLabel || 'Flexible (Thai Season 2027)'}`,
-    `🍽️ Session: ${sessionLabel}`,
-    `👥 Guest Count: ${guestCount} guests`,
-    ``,
-    `Selected Services:`,
+    w.greeting,
+    w.intro,
+    '',
+    `📅 ${w.preferredDate}: ${selectedDateLabel || w.flexibleDate}`,
+    `🍽️ ${w.session}: ${sessionLabel}`,
+    `👥 ${w.guestCount}: ${guestCount} ${w.guestsUnit}`,
+    '',
+    `${w.selectedServices}:`,
     itemLines,
-    ``,
-    `💰 Estimated Budget: ${formatINR(estimatedTotal)}`,
-    ``,
-    `Kindly share availability and a detailed menu proposal.`,
+    '',
+    `💰 ${w.estimatedBudget}: ${formatINR(estimatedTotal)}`,
+    '',
+    w.closing,
   ];
 
   const encoded = encodeURIComponent(lines.join('\n'));

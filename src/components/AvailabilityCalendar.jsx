@@ -1,28 +1,34 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CalendarDays, Star, ArrowRight, CheckCircle2, Info } from 'lucide-react';
 import { THAI_SEASON_MONTHS, BRAND_INFO } from '../data/eventData';
+import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
 export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
+  const { t } = useLanguage();
   const [activeMonthIndex, setActiveMonthIndex] = useState(0);
   const currentMonth = THAI_SEASON_MONTHS[activeMonthIndex];
+  const currentMonthLocale = t.calendar.months[currentMonth.id];
 
   const handleDayClick = (day) => {
     const isBooked = currentMonth.bookedDates.includes(day);
     if (isBooked) return;
     const isAuspicious = currentMonth.auspiciousDates.includes(day);
-    const shortMonth = currentMonth.name.split(' ')[0].slice(0, 3);
-    const formattedLabel = `${day} ${currentMonth.name} (${currentMonth.tamilMonth})`;
     onSelectDate({
       monthId: currentMonth.id,
       day,
       isAuspicious,
-      formattedLabel,
-      shortLabel: `${day} ${shortMonth} 2027`,
     });
   };
+
+  const selectedDateLabels = useMemo(() => {
+    if (!selectedDate) return null;
+    const monthMeta = t.calendar.months[selectedDate.monthId];
+    return {
+      formatted: `${selectedDate.day} ${monthMeta.name} (${monthMeta.tamilMonth})`,
+      short: `${selectedDate.day} ${monthMeta.short} 2027`,
+    };
+  }, [selectedDate, t]);
 
   const leadingBlanks = Array.from({ length: currentMonth.startDayOfWeek });
   const daysArray = Array.from({ length: currentMonth.daysInMonth }, (_, i) => i + 1);
@@ -33,13 +39,10 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
         <RevealBlock className="mb-4">
           <span className="section-kicker mb-2">
             <CalendarDays size={14} />
-            Thai Season 2027 Muhurtham Calendar
+            {t.calendar.kicker}
           </span>
-          <h2 className="section-title mb-2">Check Wedding Date Availability (Jan – Mar 2027)</h2>
-          <p className="section-subtitle mb-0">
-            Click any Available or Auspicious Muhurtham date to pre-fill your quote and lock your
-            family’s celebration slot.
-          </p>
+          <h2 className="section-title mb-2">{t.calendar.title}</h2>
+          <p className="section-subtitle mb-0">{t.calendar.subtitle}</p>
         </RevealBlock>
 
         <div className="row g-4 align-items-stretch">
@@ -49,6 +52,7 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
               <div className="d-flex flex-wrap gap-2 mb-4">
                 {THAI_SEASON_MONTHS.map((month, index) => {
                   const isActive = index === activeMonthIndex;
+                  const mText = t.calendar.months[month.id];
                   return (
                     <button
                       key={month.id}
@@ -57,8 +61,8 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                       onClick={() => setActiveMonthIndex(index)}
                       aria-pressed={isActive}
                     >
-                      <span>{month.name}</span>
-                      <span className="ms-1 opacity-75 small">({month.tamilMonth})</span>
+                      <span>{mText.name}</span>
+                      <span className="ms-1 opacity-75 small">({mText.tamilMonth})</span>
                     </button>
                   );
                 })}
@@ -66,7 +70,7 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
 
               {/* Weekday Headers */}
               <div className="calendar-grid mb-2">
-                {WEEKDAYS.map((day) => (
+                {t.calendar.weekdays.map((day) => (
                   <div key={day} className="calendar-weekday">
                     {day}
                   </div>
@@ -88,6 +92,12 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                   if (isBooked) statusClass = 'booked';
                   else if (isAuspicious) statusClass = 'auspicious';
 
+                  const statusLabel = isBooked
+                    ? t.calendar.legendBooked
+                    : isAuspicious
+                      ? t.calendar.legendAuspicious
+                      : t.calendar.legendAvailable;
+
                   return (
                     <button
                       key={day}
@@ -95,9 +105,7 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                       disabled={isBooked}
                       onClick={() => handleDayClick(day)}
                       className={`calendar-day-btn ${statusClass} ${isSelected ? 'selected' : ''}`}
-                      aria-label={`${day} ${currentMonth.name} - ${
-                        isBooked ? 'Booked' : isAuspicious ? 'Auspicious and Available' : 'Available'
-                      }`}
+                      aria-label={`${day} ${currentMonthLocale.name} - ${statusLabel}`}
                     >
                       <span>{day}</span>
                       {!isBooked && isAuspicious && (
@@ -106,11 +114,13 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                           style={{
                             backgroundColor: isSelected ? '#ffffff' : 'var(--marigold)',
                           }}
-                          title="Auspicious Muhurtham"
+                          title={t.calendar.legendAuspicious}
                         />
                       )}
                       {isBooked && (
-                        <span style={{ fontSize: '0.62rem', fontWeight: 600 }}>Booked</span>
+                        <span style={{ fontSize: '0.6rem', fontWeight: 600, lineHeight: 1.1 }}>
+                          {t.calendar.bookedBadge}
+                        </span>
                       )}
                     </button>
                   );
@@ -124,21 +134,21 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                     className="d-inline-block rounded-1"
                     style={{ width: 16, height: 16, backgroundColor: '#fff8e6', border: '1.5px solid var(--marigold)' }}
                   />
-                  <span>Auspicious Muhurtham</span>
+                  <span>{t.calendar.legendAuspicious}</span>
                 </div>
                 <div className="d-flex align-items-center gap-2">
                   <span
                     className="d-inline-block rounded-1"
                     style={{ width: 16, height: 16, backgroundColor: '#ffffff', border: '1.5px solid var(--border-warm)' }}
                   />
-                  <span>Available</span>
+                  <span>{t.calendar.legendAvailable}</span>
                 </div>
                 <div className="d-flex align-items-center gap-2">
                   <span
                     className="d-inline-block rounded-1"
                     style={{ width: 16, height: 16, backgroundColor: '#f3ece4', border: '1.5px solid #dfd2c3' }}
                   />
-                  <span>Already Booked</span>
+                  <span>{t.calendar.legendBooked}</span>
                 </div>
               </div>
             </RevealBlock>
@@ -148,8 +158,8 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
           <div className="col-lg-4">
             <RevealBlock delay={1} className="silk-card p-4 h-100 d-flex flex-column justify-content-between">
               <div>
-                <h3 className="h5 fw-bold mb-2">Selected Date Summary</h3>
-                {selectedDate ? (
+                <h3 className="h5 fw-bold mb-2">{t.calendar.sideTitle}</h3>
+                {selectedDate && selectedDateLabels ? (
                   <div
                     className="p-3 rounded-3 mb-3"
                     style={{
@@ -158,13 +168,11 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                     }}
                   >
                     <div className="d-flex align-items-center gap-2 fw-bold mb-1" style={{ color: 'var(--terracotta)' }}>
-                      <CheckCircle2 size={18} />
-                      <span>{selectedDate.formattedLabel}</span>
+                      <CheckCircle2 size={18} className="flex-shrink-0" />
+                      <span>{selectedDateLabels.formatted}</span>
                     </div>
                     <div className="small" style={{ color: 'var(--espresso)' }}>
-                      {selectedDate.isAuspicious
-                        ? 'Subha Muhurtham date — high demand slot! Kitchen & floral crew currently open.'
-                        : 'Open celebration date — full catering, mandap decor & photo team available.'}
+                      {selectedDate.isAuspicious ? t.calendar.auspiciousDesc : t.calendar.openDesc}
                     </div>
                   </div>
                 ) : (
@@ -177,10 +185,7 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                   >
                     <div className="d-flex align-items-start gap-2 small" style={{ color: 'var(--sandalwood-muted)' }}>
                       <Info size={16} className="mt-1 flex-shrink-0" style={{ color: 'var(--antique-brass)' }} />
-                      <span>
-                        Tap any open date in the calendar to attach it directly to your budget quote
-                        and inquiry form.
-                      </span>
+                      <span>{t.calendar.emptyHint}</span>
                     </div>
                   </div>
                 )}
@@ -188,7 +193,7 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                 <div className="small mb-3">
                   <div className="fw-bold mb-2 d-flex align-items-center gap-1">
                     <Star size={14} style={{ color: 'var(--marigold)' }} />
-                    {currentMonth.name} Muhurtham Highlights
+                    {currentMonthLocale.name} — {t.calendar.highlightsLabel}
                   </div>
                   <div className="d-flex flex-wrap gap-1">
                     {currentMonth.auspiciousDates.map((d) => {
@@ -208,7 +213,7 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                             textDecoration: booked ? 'line-through' : 'none',
                           }}
                         >
-                          {d} {currentMonth.name.split(' ')[0].slice(0, 3)}
+                          {d} {currentMonthLocale.short}
                         </button>
                       );
                     })}
@@ -221,20 +226,21 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                   href="#estimator"
                   className="btn btn-terracotta d-inline-flex align-items-center justify-content-center gap-2"
                 >
-                  <span>Build Quote for {selectedDate ? selectedDate.shortLabel : 'Your Date'}</span>
+                  <span>
+                    {t.calendar.buildQuotePrefix}{' '}
+                    {selectedDateLabels ? selectedDateLabels.short : t.calendar.yourDateFallback}
+                  </span>
                   <ArrowRight size={16} />
                 </a>
                 <a
                   href={`https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(
-                    `Namaskaram! Checking booking availability for ${
-                      selectedDate ? selectedDate.formattedLabel : 'Thai Season 2027'
-                    }.`
+                    t.calendar.whatsappHoldText(selectedDateLabels?.formatted)
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-brass-outline text-center"
                 >
-                  Hold Date via WhatsApp
+                  {t.calendar.holdDateBtn}
                 </a>
               </div>
             </RevealBlock>

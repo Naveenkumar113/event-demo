@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CLIENT_PROJECTS, BRAND_INFO } from '../data/eventData';
 import { formatINR } from '../utils/formatters';
+import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
 // Deterministic 21x21 QR-style matrix SVG representing the brand UPI payment intent
@@ -80,6 +81,7 @@ function UpiQrGraphic({ upiId }) {
 }
 
 export default function ClientTracker() {
+  const { t } = useLanguage();
   const [selectedProjectId, setSelectedProjectId] = useState(CLIENT_PROJECTS[0].bookingId);
   const [stageOverrides, setStageOverrides] = useState({});
   const [copiedUpi, setCopiedUpi] = useState(false);
@@ -90,6 +92,7 @@ export default function ClientTracker() {
     [selectedProjectId]
   );
 
+  const projectLocale = t.tracker.projects[project.bookingId];
   const currentStageIndex =
     stageOverrides[project.bookingId] ?? project.currentStageIndex;
 
@@ -126,29 +129,30 @@ export default function ClientTracker() {
   };
 
   const handleDownloadSummary = () => {
+    const r = t.tracker.receipt;
     const lines = [
-      `UTSAV EVENTS & CATERING (by ${BRAND_INFO.studio})`,
-      `Client Celebration Summary`,
+      `${t.brand.name} (${t.brand.credit})`,
+      r.heading,
       `============================================`,
-      `Booking Reference : ${project.bookingId}`,
-      `Couple            : ${project.coupleName}`,
-      `Event Date        : ${project.eventDate}`,
-      `Venue             : ${project.venue}`,
-      `Guest Count       : ${project.guestCount} guests`,
-      `Current Stage     : ${project.stages[currentStageIndex].title} (Stage ${currentStageIndex + 1} of 5)`,
+      `${r.bookingRef} : ${project.bookingId}`,
+      `${r.couple} : ${projectLocale.coupleName}`,
+      `${r.eventDate} : ${projectLocale.eventDate}`,
+      `${r.venue} : ${projectLocale.venue}`,
+      `${r.guestCount} : ${project.guestCount} ${t.tracker.guestsLabel}`,
+      `${r.currentStage} : ${projectLocale.stages[currentStageIndex].title} (${t.tracker.stagePrefix} ${currentStageIndex + 1} ${t.tracker.stageOf})`,
       ``,
-      `Billing Breakdown`,
+      r.billingTitle,
       `--------------------------------------------`,
-      `Catering & Service : ${formatINR(project.billing.cateringTotal)}`,
-      `Mandap & Floral    : ${formatINR(project.billing.decorTotal)}`,
-      `Photography & Film : ${formatINR(project.billing.photographyTotal)}`,
-      `Package Savings    : -${formatINR(project.billing.discount)}`,
-      `Net Event Total    : ${formatINR(netPayable)}`,
-      `Advance Received   : ${formatINR(project.billing.paidAdvance)}`,
-      `Balance Due        : ${formatINR(balanceDue)}`,
+      `${t.tracker.cateringRow} : ${formatINR(project.billing.cateringTotal)}`,
+      `${t.tracker.decorRow} : ${formatINR(project.billing.decorTotal)}`,
+      `${t.tracker.photoRow} : ${formatINR(project.billing.photographyTotal)}`,
+      `${t.tracker.discountRow} : -${formatINR(project.billing.discount)}`,
+      `${t.tracker.netTotalRow} : ${formatINR(netPayable)}`,
+      `${t.tracker.advancePaidRow} : ${formatINR(project.billing.paidAdvance)}`,
+      `${t.tracker.balanceRow} : ${formatINR(balanceDue)}`,
       ``,
-      `UPI Payment ID     : ${BRAND_INFO.upiId}`,
-      `Contact            : ${BRAND_INFO.displayPhone}`,
+      `${r.upiId} : ${BRAND_INFO.upiId}`,
+      `${r.contact} : ${BRAND_INFO.displayPhone}`,
     ];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -168,13 +172,10 @@ export default function ClientTracker() {
           <div>
             <span className="section-kicker mb-2">
               <ClipboardCheck size={14} />
-              Self-Service Client Project Tracker
+              {t.tracker.kicker}
             </span>
-            <h2 className="section-title mb-2">Live Wedding Milestone &amp; Billing Portal</h2>
-            <p className="section-subtitle mb-0">
-              Families can track all 5 execution stages, inspect itemized billing, pay via UPI QR,
-              upload payment screenshots, and download receipts anytime.
-            </p>
+            <h2 className="section-title mb-2">{t.tracker.title}</h2>
+            <p className="section-subtitle mb-0">{t.tracker.subtitle}</p>
           </div>
 
           <div className="d-flex flex-wrap gap-2 no-print">
@@ -185,7 +186,7 @@ export default function ClientTracker() {
                 className={`filter-tab-btn ${item.bookingId === project.bookingId ? 'active' : ''}`}
                 onClick={() => setSelectedProjectId(item.bookingId)}
               >
-                {item.coupleName.split('&')[0].trim()} ({item.bookingId.slice(-4)})
+                {t.tracker.projects[item.bookingId].tabLabel}
               </button>
             ))}
           </div>
@@ -195,26 +196,33 @@ export default function ClientTracker() {
           {/* 5-Stage Progress Tracker */}
           <div className="col-lg-7">
             <RevealBlock className="silk-card p-3 p-md-4 h-100">
-              <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-3 mb-4 border-bottom" style={{ borderColor: 'var(--border-warm)' }}>
+              <div
+                className="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-3 mb-4 border-bottom"
+                style={{ borderColor: 'var(--border-warm)' }}
+              >
                 <div>
-                  <div className="small fw-bold text-uppercase" style={{ color: 'var(--terracotta)', letterSpacing: '0.06em' }}>
-                    Booking ID: {project.bookingId}
+                  <div
+                    className="small fw-bold text-uppercase"
+                    style={{ color: 'var(--terracotta)', letterSpacing: '0.06em' }}
+                  >
+                    {t.tracker.bookingIdLabel}: {project.bookingId}
                   </div>
-                  <h3 className="h4 fw-bold mb-1">{project.coupleName}</h3>
+                  <h3 className="h4 fw-bold mb-1">{projectLocale.coupleName}</h3>
                   <div className="small" style={{ color: 'var(--sandalwood-muted)' }}>
-                    {project.eventDate} • {project.venue} • {project.guestCount} Guests
+                    {projectLocale.eventDate} • {projectLocale.venue} • {project.guestCount}{' '}
+                    {t.tracker.guestsLabel}
                   </div>
                 </div>
                 <span
                   className="badge rounded-pill px-3 py-2"
                   style={{ backgroundColor: 'var(--marigold-soft)', color: 'var(--espresso)' }}
                 >
-                  Stage {currentStageIndex + 1} of 5
+                  {t.tracker.stagePrefix} {currentStageIndex + 1} {t.tracker.stageOf}
                 </span>
               </div>
 
               <div className="mb-3">
-                {project.stages.map((stage, idx) => {
+                {projectLocale.stages.map((stage, idx) => {
                   const isCompleted = idx < currentStageIndex;
                   const isActive = idx === currentStageIndex;
                   const stateClass = isCompleted ? 'completed' : isActive ? 'active' : '';
@@ -227,8 +235,8 @@ export default function ClientTracker() {
                         onClick={() =>
                           setStageOverrides((prev) => ({ ...prev, [project.bookingId]: idx }))
                         }
-                        title={`Preview stage: ${stage.title}`}
-                        aria-label={`Set stage preview to ${stage.title}`}
+                        title={`${t.tracker.previewStageAria} ${stage.title}`}
+                        aria-label={`${t.tracker.previewStageAria} ${stage.title}`}
                       >
                         {isCompleted ? <Check size={16} /> : idx + 1}
                       </button>
@@ -249,8 +257,11 @@ export default function ClientTracker() {
                 })}
               </div>
 
-              <div className="small pt-2 border-top no-print" style={{ borderColor: 'var(--border-warm)', color: 'var(--sandalwood-muted)' }}>
-                Tip: Click any numbered milestone node above to preview stage transitions.
+              <div
+                className="small pt-2 border-top no-print"
+                style={{ borderColor: 'var(--border-warm)', color: 'var(--sandalwood-muted)' }}
+              >
+                {t.tracker.previewTip}
               </div>
             </RevealBlock>
           </div>
@@ -261,42 +272,45 @@ export default function ClientTracker() {
               <div>
                 <div className="d-flex align-items-center gap-2 mb-3">
                   <Receipt size={18} style={{ color: 'var(--terracotta)' }} />
-                  <h3 className="h5 fw-bold mb-0">Billing &amp; UPI Payment</h3>
+                  <h3 className="h5 fw-bold mb-0">{t.tracker.billingHeading}</h3>
                 </div>
 
                 <div
                   className="p-3 rounded-3 mb-3 small"
                   style={{ backgroundColor: 'var(--ivory-cream)', border: '1px solid var(--border-warm)' }}
                 >
-                  <div className="d-flex justify-content-between py-1">
-                    <span style={{ color: 'var(--sandalwood-muted)' }}>Catering &amp; Service</span>
+                  <div className="d-flex justify-content-between py-1 gap-2">
+                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.cateringRow}</span>
                     <span className="fw-semibold">{formatINR(project.billing.cateringTotal)}</span>
                   </div>
-                  <div className="d-flex justify-content-between py-1">
-                    <span style={{ color: 'var(--sandalwood-muted)' }}>Stage &amp; Floral Mandap</span>
+                  <div className="d-flex justify-content-between py-1 gap-2">
+                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.decorRow}</span>
                     <span className="fw-semibold">{formatINR(project.billing.decorTotal)}</span>
                   </div>
-                  <div className="d-flex justify-content-between py-1">
-                    <span style={{ color: 'var(--sandalwood-muted)' }}>Photography &amp; Film</span>
+                  <div className="d-flex justify-content-between py-1 gap-2">
+                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.photoRow}</span>
                     <span className="fw-semibold">{formatINR(project.billing.photographyTotal)}</span>
                   </div>
-                  <div className="d-flex justify-content-between py-1" style={{ color: 'var(--leaf-green)' }}>
-                    <span>Combo Privilege Discount</span>
+                  <div className="d-flex justify-content-between py-1 gap-2" style={{ color: 'var(--leaf-green)' }}>
+                    <span>{t.tracker.discountRow}</span>
                     <span className="fw-semibold">-{formatINR(project.billing.discount)}</span>
                   </div>
                   <hr className="my-2" style={{ borderColor: 'var(--border-warm)' }} />
-                  <div className="d-flex justify-content-between py-1 fw-bold">
-                    <span>Net Event Total</span>
+                  <div className="d-flex justify-content-between py-1 fw-bold gap-2">
+                    <span>{t.tracker.netTotalRow}</span>
                     <span>{formatINR(netPayable)}</span>
                   </div>
-                  <div className="d-flex justify-content-between py-1">
-                    <span style={{ color: 'var(--sandalwood-muted)' }}>Advance Paid</span>
+                  <div className="d-flex justify-content-between py-1 gap-2">
+                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.advancePaidRow}</span>
                     <span className="fw-semibold" style={{ color: 'var(--leaf-green)' }}>
                       {formatINR(project.billing.paidAdvance)}
                     </span>
                   </div>
-                  <div className="d-flex justify-content-between pt-2 mt-1 border-top fw-bold fs-6" style={{ borderColor: 'var(--border-warm)' }}>
-                    <span>Balance Remaining</span>
+                  <div
+                    className="d-flex justify-content-between pt-2 mt-1 border-top fw-bold fs-6 gap-2"
+                    style={{ borderColor: 'var(--border-warm)' }}
+                  >
+                    <span>{t.tracker.balanceRow}</span>
                     <span style={{ color: 'var(--terracotta)' }}>{formatINR(balanceDue)}</span>
                   </div>
                 </div>
@@ -308,7 +322,7 @@ export default function ClientTracker() {
                     <div className="flex-grow-1 text-center text-sm-start">
                       <div className="small fw-bold d-inline-flex align-items-center gap-1 mb-1">
                         <QrCode size={14} style={{ color: 'var(--terracotta)' }} />
-                        Scan &amp; Pay via UPI
+                        {t.tracker.scanPayLabel}
                       </div>
                       <div className="small mb-2" style={{ color: 'var(--sandalwood-muted)', wordBreak: 'break-all' }}>
                         {BRAND_INFO.upiId}
@@ -319,7 +333,7 @@ export default function ClientTracker() {
                         className="btn btn-sm btn-brass-outline px-3 py-1 d-inline-flex align-items-center gap-1"
                       >
                         {copiedUpi ? <Check size={14} /> : <Copy size={14} />}
-                        <span>{copiedUpi ? 'UPI ID Copied' : 'Copy UPI ID'}</span>
+                        <span>{copiedUpi ? t.tracker.copiedUpi : t.tracker.copyUpi}</span>
                       </button>
                     </div>
                   </div>
@@ -336,8 +350,8 @@ export default function ClientTracker() {
                         cursor: 'pointer',
                       }}
                     >
-                      <Upload size={15} />
-                      <span>Upload Payment Screenshot Preview</span>
+                      <Upload size={15} className="flex-shrink-0" />
+                      <span>{t.tracker.uploadScreenshot}</span>
                     </label>
                     <input
                       id="payment-proof-upload"
@@ -358,13 +372,13 @@ export default function ClientTracker() {
                         <div className="flex-grow-1 small text-truncate">
                           <div className="fw-semibold text-truncate">{uploadedProof.name}</div>
                           <div style={{ color: 'var(--leaf-green)', fontSize: '0.75rem' }}>
-                            Ready to verify ({uploadedProof.sizeKB} KB)
+                            {t.tracker.readyToVerify} ({uploadedProof.sizeKB} KB)
                           </div>
                         </div>
                         <button
                           type="button"
                           className="btn btn-sm btn-outline-danger rounded-circle p-1"
-                          aria-label="Remove uploaded screenshot"
+                          aria-label={t.tracker.removeScreenshotAria}
                           onClick={() => setUploadedProof(null)}
                         >
                           <Trash2 size={14} />
@@ -383,7 +397,7 @@ export default function ClientTracker() {
                   className="btn btn-brass-outline flex-grow-1 d-inline-flex align-items-center justify-content-center gap-2"
                 >
                   <Printer size={16} />
-                  <span>Print Summary</span>
+                  <span>{t.tracker.printBtn}</span>
                 </button>
                 <button
                   type="button"
@@ -391,7 +405,7 @@ export default function ClientTracker() {
                   className="btn btn-terracotta flex-grow-1 d-inline-flex align-items-center justify-content-center gap-2"
                 >
                   <Download size={16} />
-                  <span>Download Receipt</span>
+                  <span>{t.tracker.downloadBtn}</span>
                 </button>
               </div>
             </RevealBlock>
