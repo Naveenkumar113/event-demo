@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { LanguageProvider } from './i18n/LanguageContext';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import PackageBuilder from './components/PackageBuilder';
+import MenuPackageBuilder from './components/MenuPackageBuilder';
 import PortfolioGallery from './components/PortfolioGallery';
 import AvailabilityCalendar from './components/AvailabilityCalendar';
 import ClientTracker from './components/ClientTracker';
@@ -17,7 +17,7 @@ export default function App() {
         <Navbar />
         <main className="flex-grow-1">
           <HeroSection />
-          <PackageBuilder
+          <MenuPackageBuilder
             selectedIsoDate={selectedIsoDate}
             onChangeIsoDate={setSelectedIsoDate}
           />

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarDays, Star, ArrowRight, CheckCircle2, Info } from 'lucide-react';
-import { THAI_SEASON_MONTHS, BRAND_INFO } from '../data/packagesData';
+import { THAI_SEASON_MONTHS, BRAND_INFO } from '../data/cateringData';
 import { formatDisplayDate } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
@@ -222,7 +222,7 @@ export default function AvailabilityCalendar({ selectedIsoDate, onSelectIsoDate 
 
               <div className="d-flex flex-column gap-2 pt-3 border-top" style={{ borderColor: 'var(--border-warm)' }}>
                 <a
-                  href="#packages"
+                  href="#menu-packages"
                   className="btn btn-terracotta d-inline-flex align-items-center justify-content-center gap-2"
                 >
                   <span>

@@ -10,7 +10,7 @@ import {
   Trash2,
   Receipt,
 } from 'lucide-react';
-import { CLIENT_PROJECTS, BRAND_INFO } from '../data/packagesData';
+import { CLIENT_PROJECTS, BRAND_INFO } from '../data/cateringData';
 import { formatINR } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';

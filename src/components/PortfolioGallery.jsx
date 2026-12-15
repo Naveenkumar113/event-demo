@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Camera, MapPin, Users, X, Maximize2 } from 'lucide-react';
-import { PORTFOLIO_ITEMS } from '../data/packagesData';
+import { PORTFOLIO_ITEMS } from '../data/cateringData';
 import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
-const CATEGORY_KEYS = ['all', 'photography', 'prewedding', 'drone', 'catering_decor'];
+const CATEGORY_KEYS = ['all', 'veg', 'nonveg', 'buffet', 'photography', 'decor'];
 
 export default function PortfolioGallery() {
   const { t } = useLanguage();
@@ -63,7 +63,7 @@ export default function PortfolioGallery() {
             const categoryLabel = t.portfolio.categories[item.categoryKey];
 
             return (
-              <div key={item.id} className="col-sm-6 col-lg-3">
+              <div key={item.id} className="col-sm-6 col-lg-4">
                 <RevealBlock delay={idx % 3} className="h-100">
                   <article
                     className="portfolio-card d-flex flex-column"

@@ -13,117 +13,74 @@ const ASSETS = [
     filename: 'hero-wedding-moment.jpg',
     width: 1280,
     height: 720,
-    palette: {
-      bgTop: [250, 246, 240],
-      bgBottom: [242, 224, 194],
-      primary: [194, 89, 63],
-      accent: [229, 169, 59],
-      brass: [184, 134, 11],
-      leaf: [72, 118, 78],
-    },
-    motif: 'ceremony-hero',
-  },
-  {
-    filename: 'pkg-candid-photo.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [251, 243, 232],
-      bgBottom: [235, 207, 179],
-      primary: [194, 89, 63],
-      accent: [229, 169, 59],
-      brass: [184, 134, 11],
-      leaf: [148, 92, 64],
-    },
-    motif: 'candid-frames',
-  },
-  {
-    filename: 'pkg-prewedding-shoot.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [253, 245, 229],
-      bgBottom: [236, 200, 152],
-      primary: [194, 89, 63],
-      accent: [229, 169, 59],
-      brass: [184, 134, 11],
-      leaf: [88, 125, 84],
-    },
-    motif: 'prewedding-arch',
-  },
-  {
-    filename: 'pkg-drone-coverage.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [249, 242, 228],
-      bgBottom: [230, 210, 176],
-      primary: [184, 134, 11],
-      accent: [229, 169, 59],
-      brass: [194, 89, 63],
-      leaf: [76, 116, 78],
-    },
-    motif: 'drone-courtyard',
-  },
-  {
-    filename: 'pkg-traditional-album.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [250, 244, 235],
-      bgBottom: [234, 213, 185],
-      primary: [184, 134, 11],
-      accent: [194, 89, 63],
-      brass: [229, 169, 59],
-      leaf: [120, 84, 54],
-    },
-    motif: 'heirloom-album',
-  },
-  {
-    filename: 'pkg-banana-feast.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [248, 242, 231],
-      bgBottom: [232, 214, 184],
-      primary: [58, 112, 62],
-      accent: [229, 169, 59],
-      brass: [184, 134, 11],
-      leaf: [194, 89, 63],
-    },
-    motif: 'banana-leaf',
-  },
-  {
-    filename: 'pkg-mandap-decor.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [253, 248, 239],
-      bgBottom: [244, 218, 174],
-      primary: [229, 169, 59],
-      accent: [194, 89, 63],
-      brass: [184, 134, 11],
-      leaf: [85, 122, 82],
-    },
+    palette: { bgTop: [250, 246, 240], bgBottom: [242, 224, 194], primary: [194, 89, 63], accent: [229, 169, 59], brass: [184, 134, 11] },
     motif: 'mandap-arch',
   },
   {
-    filename: 'pkg-live-counters.jpg',
+    filename: 'tamilnadu-drinks.jpg',
     width: 1200,
     height: 900,
-    palette: {
-      bgTop: [252, 244, 228],
-      bgBottom: [236, 196, 146],
-      primary: [229, 145, 38],
-      accent: [194, 89, 63],
-      brass: [184, 134, 11],
-      leaf: [128, 78, 46],
-    },
+    palette: { bgTop: [252, 246, 236], bgBottom: [238, 212, 186], primary: [194, 89, 63], accent: [229, 169, 59], brass: [184, 134, 11] },
+    motif: 'drinks-row',
+  },
+  {
+    filename: 'veg-banquet.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [248, 242, 231], bgBottom: [224, 218, 186], primary: [58, 112, 62], accent: [229, 169, 59], brass: [184, 134, 11] },
+    motif: 'banana-leaf',
+  },
+  {
+    filename: 'nonveg-feast.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [250, 241, 228], bgBottom: [232, 196, 162], primary: [184, 72, 48], accent: [229, 169, 59], brass: [184, 134, 11] },
+    motif: 'feast-handi',
+  },
+  {
+    filename: 'buffet-spread.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [252, 245, 232], bgBottom: [236, 214, 178], primary: [184, 134, 11], accent: [229, 169, 59], brass: [194, 89, 63] },
+    motif: 'buffet-line',
+  },
+  {
+    filename: 'live-counter.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [252, 244, 228], bgBottom: [236, 196, 146], primary: [229, 145, 38], accent: [194, 89, 63], brass: [184, 134, 11] },
     motif: 'live-counter',
+  },
+  {
+    filename: 'candid-photo.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [251, 243, 232], bgBottom: [235, 207, 179], primary: [194, 89, 63], accent: [229, 169, 59], brass: [184, 134, 11] },
+    motif: 'candid-frames',
+  },
+  {
+    filename: 'prewedding-shoot.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [253, 245, 229], bgBottom: [236, 200, 152], primary: [194, 89, 63], accent: [229, 169, 59], brass: [184, 134, 11] },
+    motif: 'prewedding-arch',
+  },
+  {
+    filename: 'drone-coverage.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [249, 242, 228], bgBottom: [230, 210, 176], primary: [184, 134, 11], accent: [229, 169, 59], brass: [194, 89, 63] },
+    motif: 'drone-courtyard',
+  },
+  {
+    filename: 'mandap-decor.jpg',
+    width: 1200,
+    height: 900,
+    palette: { bgTop: [253, 248, 239], bgBottom: [244, 218, 174], primary: [229, 169, 59], accent: [194, 89, 63], brass: [184, 134, 11] },
+    motif: 'mandap-arch',
   },
 ];
 
-// Minimal pure-JS Baseline JPEG Encoder (no native dependencies)
 function encodeJpeg(rgbBuffer, width, height, quality = 85) {
   const YQT = [
     16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55,
@@ -476,7 +433,7 @@ function encodeJpeg(rgbBuffer, width, height, quality = 85) {
 
 function renderArtworkPlate({ width, height, palette, motif }) {
   const buf = new Uint8Array(width * height * 3);
-  const { bgTop, bgBottom, primary, accent, brass, leaf } = palette;
+  const { bgTop, bgBottom, primary, accent, brass } = palette;
 
   const mix = (c1, c2, t) => [
     Math.round(c1[0] + (c2[0] - c1[0]) * t),
@@ -553,86 +510,44 @@ function renderArtworkPlate({ width, height, palette, motif }) {
     }
   }
 
-  // Marigold garland header motif
-  const garlandCount = 13;
-  for (let i = 0; i <= garlandCount; i++) {
-    const t = i / garlandCount;
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12;
     const gx = width * (0.08 + 0.84 * t);
     const gy = height * 0.1 + Math.sin(t * Math.PI) * height * 0.08;
-    drawCircle(gx, gy, 16, accent, 0.85);
-    drawCircle(gx, gy + 22, 11, [255, 252, 246], 0.8);
+    drawCircle(gx, gy, 15, accent, 0.85);
+    drawCircle(gx, gy + 20, 10, [255, 252, 246], 0.8);
   }
 
-  if (motif === 'banana-leaf') {
+  if (motif === 'drinks-row') {
+    for (let i = 0; i < 4; i++) {
+      const dx = width * (0.23 + i * 0.18);
+      drawRect(dx - 28, height * 0.42, 56, 175, brass, 0.72);
+      drawCircle(dx, height * 0.42, 28, i % 2 === 0 ? [242, 182, 194] : accent, 0.88);
+    }
+  } else if (motif === 'feast-handi' || motif === 'buffet-line') {
+    for (let i = 0; i < 4; i++) {
+      const fx = width * (0.22 + i * 0.19);
+      drawCircle(fx, height * 0.55, 62, brass, 0.84);
+      drawCircle(fx, height * 0.55, 48, i % 2 === 0 ? primary : accent, 0.88);
+    }
+  } else if (motif === 'banana-leaf') {
     for (let y = Math.floor(height * 0.28); y < Math.floor(height * 0.78); y++) {
       for (let x = Math.floor(width * 0.15); x < Math.floor(width * 0.85); x++) {
         const nx = (x - cx) / (width * 0.34);
         const ny = (y - height * 0.53) / (height * 0.22);
         if (nx * nx + ny * ny <= 1) {
-          const shade = 1 - Math.abs(ny) * 0.2;
-          blendPixel(x, y, [Math.round(primary[0] * shade), Math.round(primary[1] * shade), Math.round(primary[2] * shade)], 0.92);
+          blendPixel(x, y, primary, 0.9);
         }
       }
     }
-    const dishes = [
-      [0.34, 0.45, 34, [252, 248, 240]],
-      [0.45, 0.43, 28, accent],
-      [0.56, 0.43, 28, [215, 118, 62]],
-      [0.67, 0.45, 26, brass],
-      [0.50, 0.58, 52, [255, 253, 248]],
-    ];
-    for (const [dx, dy, r, col] of dishes) {
-      drawCircle(width * dx, height * dy, r + 4, brass, 0.85);
-      drawCircle(width * dx, height * dy, r, col, 0.96);
-    }
+    drawCircle(width * 0.5, height * 0.56, 50, [255, 253, 248], 0.95);
   } else if (motif === 'drone-courtyard') {
-    // Sweeping aerial courtyard concentric mandala & pavilions
     drawRing(cx, height * 0.54, height * 0.34, 10, brass, 0.55);
-    drawRing(cx, height * 0.54, height * 0.23, 6, primary, 0.65);
-    drawCircle(cx, height * 0.54, 48, accent, 0.75);
-    drawRect(width * 0.14, height * 0.32, width * 0.14, height * 0.44, brass, 0.42);
-    drawRect(width * 0.72, height * 0.32, width * 0.14, height * 0.44, brass, 0.42);
-  } else if (motif === 'heirloom-album') {
-    // Open two-page heirloom photo album spread
-    drawRect(width * 0.18, height * 0.3, width * 0.64, height * 0.48, brass, 0.88);
-    drawRect(width * 0.2, height * 0.32, width * 0.29, height * 0.44, [255, 252, 246], 0.96);
-    drawRect(width * 0.51, height * 0.32, width * 0.29, height * 0.44, [255, 252, 246], 0.96);
-    drawCircle(width * 0.345, height * 0.52, 54, primary, 0.45);
-    drawCircle(width * 0.655, height * 0.52, 54, accent, 0.5);
-  } else if (motif === 'prewedding-arch') {
-    drawRing(cx, height * 0.56, height * 0.3, 8, brass, 0.6);
-    drawCircle(width * 0.5, height * 0.42, 68, accent, 0.48);
-    drawCircle(width * 0.44, height * 0.58, 42, primary, 0.68);
-    drawCircle(width * 0.56, height * 0.58, 42, brass, 0.68);
-  } else if (motif === 'live-counter') {
-    for (let i = 0; i < 5; i++) {
-      const lx = width * (0.24 + i * 0.13);
-      const ly = height * (i % 2 === 0 ? 0.48 : 0.56);
-      drawCircle(lx, ly, 46, brass, 0.85);
-      drawRing(lx, ly, 26, 6, primary, 0.95);
-      drawRing(lx, ly, 14, 5, accent, 0.95);
-    }
-  } else if (motif === 'candid-frames') {
-    const frames = [
-      [0.34, 0.52, 165, 210, primary],
-      [0.52, 0.49, 185, 235, accent],
-      [0.68, 0.54, 155, 195, brass],
-    ];
-    for (const [fx, fy, fw, fh, col] of frames) {
-      drawRect(width * fx - fw / 2, height * fy - fh / 2, fw, fh, [255, 252, 246], 0.96);
-      drawRect(width * fx - fw / 2 + 12, height * fy - fh / 2 + 12, fw - 24, fh - 24, col, 0.38);
-      drawCircle(width * fx, height * fy - 10, 26, [255, 248, 236], 0.84);
-    }
+    drawRing(cx, height * 0.54, height * 0.22, 6, primary, 0.65);
+    drawCircle(cx, height * 0.54, 46, accent, 0.75);
   } else {
-    // ceremony-hero / mandap-arch
-    drawRect(width * 0.2, height * 0.2, 34, height * 0.66, brass, 0.78);
-    drawRect(width * 0.77, height * 0.2, 34, height * 0.66, brass, 0.78);
-    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 6) {
-      drawCircle(cx + Math.cos(angle) * 88, height * 0.52 + Math.sin(angle) * 88, 34, accent, 0.55);
-      drawCircle(cx + Math.cos(angle + 0.26) * 56, height * 0.52 + Math.sin(angle + 0.26) * 56, 22, primary, 0.65);
-    }
-    drawCircle(cx, height * 0.52, 42, [255, 250, 242], 0.92);
     drawRing(cx, height * 0.52, 130, 5, brass, 0.75);
+    drawCircle(cx, height * 0.52, 52, accent, 0.6);
   }
 
   return encodeJpeg(buf, width, height, 88);

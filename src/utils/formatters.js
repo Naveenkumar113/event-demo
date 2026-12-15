@@ -1,4 +1,4 @@
-import { BRAND_INFO } from '../data/packagesData';
+import { BRAND_INFO } from '../data/cateringData';
 
 export function formatINR(amount) {
   return new Intl.NumberFormat('en-IN', {
@@ -22,36 +22,52 @@ export function formatDisplayDate(isoDate, lang = 'en') {
 export function buildWhatsAppQuoteUrl({
   marriageDateLabel,
   dateStatusLabel,
-  sessionLabel,
   guestCount,
   selectedPackages,
+  selectedDishes,
+  customDishes,
   estimatedTotal,
   whatsappStrings,
 }) {
   const w = whatsappStrings;
   const packageLines =
     selectedPackages.length > 0
-      ? selectedPackages
-          .map((pkg) => `• ${pkg.title} (${pkg.meta}) — ${formatINR(pkg.subtotal)}`)
-          .join('\n')
-      : `• ${w.customInquiry}`;
+      ? selectedPackages.map((pkg) => `• ${pkg.title} (${pkg.meta}) — ${formatINR(pkg.subtotal)}`)
+      : [];
+  const dishLines =
+    selectedDishes.length > 0
+      ? selectedDishes.map((d) => `• ${d.name} (${formatINR(d.pricePerPlate)}/plate)`)
+      : [];
+  const customLines =
+    customDishes.length > 0
+      ? customDishes.map(
+          (c) => `• ${c.name}${c.note ? ` — ${c.note}` : ''}`
+        )
+      : [];
 
   const lines = [
     w.greeting,
     w.intro,
     '',
     `📅 ${w.marriageDate}: ${marriageDateLabel || w.flexibleDate}${dateStatusLabel ? ` [${dateStatusLabel}]` : ''}`,
-    `🕰️ ${w.session}: ${sessionLabel}`,
     `👥 ${w.guestCount}: ${guestCount} ${w.guestsUnit}`,
     '',
-    `${w.selectedPackages}:`,
-    packageLines,
-    '',
-    `💰 ${w.estimatedTotal}: ${formatINR(estimatedTotal)}`,
-    '',
-    w.closing,
   ];
 
-  const encoded = encodeURIComponent(lines.join('\n'));
-  return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encoded}`;
+  if (packageLines.length > 0) {
+    lines.push(`${w.selectedPackages}:`, ...packageLines, '');
+  }
+  if (dishLines.length > 0) {
+    lines.push(`${w.selectedDishes} (${dishLines.length}):`, ...dishLines, '');
+  }
+  if (customLines.length > 0) {
+    lines.push(`${w.customRequests}:`, ...customLines, '');
+  }
+  if (packageLines.length === 0 && dishLines.length === 0 && customLines.length === 0) {
+    lines.push(`• ${w.customInquiry}`, '');
+  }
+
+  lines.push(`💰 ${w.estimatedTotal}: ${formatINR(estimatedTotal)}`, '', w.closing);
+
+  return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

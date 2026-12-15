@@ -1,6 +1,6 @@
 import React from 'react';
-import { CalendarDays, Camera, Sparkles, Award } from 'lucide-react';
-import { MEDIA_ASSETS } from '../data/packagesData';
+import { CalendarDays, UtensilsCrossed, Sparkles, Award } from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/cateringData';
 import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -28,11 +28,11 @@ export default function HeroSection() {
 
             <div className="d-flex flex-wrap gap-2 gap-sm-3 mb-4">
               <a
-                href="#packages"
+                href="#menu-packages"
                 className="btn btn-terracotta d-inline-flex align-items-center gap-2"
               >
-                <Camera size={18} />
-                <span>{t.hero.ctaPackages}</span>
+                <UtensilsCrossed size={18} />
+                <span>{t.hero.ctaMenu}</span>
               </a>
               <a
                 href="#availability"
@@ -57,10 +57,10 @@ export default function HeroSection() {
               <div className="col-4">
                 <div className="p-2 p-sm-3 rounded-3 bg-white border" style={{ borderColor: 'var(--border-warm)' }}>
                   <div className="fw-bold fs-5 font-display" style={{ color: 'var(--antique-brass)' }}>
-                    {t.hero.statPackagesNum}
+                    {t.hero.statDishesNum}
                   </div>
                   <div className="small" style={{ color: 'var(--sandalwood-muted)', fontSize: '0.78rem' }}>
-                    {t.hero.statPackagesLabel}
+                    {t.hero.statDishesLabel}
                   </div>
                 </div>
               </div>
@@ -100,7 +100,7 @@ export default function HeroSection() {
                       color: 'var(--antique-brass)',
                     }}
                   >
-                    <Camera size={17} />
+                    <UtensilsCrossed size={17} />
                   </div>
                   <div>
                     <div className="fw-bold small" style={{ color: 'var(--espresso)' }}>

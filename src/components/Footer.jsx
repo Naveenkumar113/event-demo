@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { BRAND_INFO } from '../data/packagesData';
+import { BRAND_INFO } from '../data/cateringData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer() {

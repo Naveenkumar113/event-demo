@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, PhoneCall } from 'lucide-react';
-import { BRAND_INFO } from '../data/packagesData';
+import { BRAND_INFO } from '../data/cateringData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Navbar() {
@@ -8,7 +8,7 @@ export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
 
   const navLinks = [
-    { href: '#packages', label: t.nav.packages },
+    { href: '#menu-packages', label: t.nav.menu },
     { href: '#portfolio', label: t.nav.portfolio },
     { href: '#availability', label: t.nav.availability },
     { href: '#tracker', label: t.nav.tracker },
