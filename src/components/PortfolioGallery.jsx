@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Camera, MapPin, Users, X, Maximize2 } from 'lucide-react';
-import { PORTFOLIO_ITEMS } from '../data/eventData';
+import { PORTFOLIO_ITEMS } from '../data/packagesData';
 import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
-const CATEGORY_KEYS = ['all', 'catering', 'mandap', 'counters', 'photography'];
+const CATEGORY_KEYS = ['all', 'photography', 'prewedding', 'drone', 'catering_decor'];
 
 export default function PortfolioGallery() {
   const { t } = useLanguage();
@@ -63,7 +63,7 @@ export default function PortfolioGallery() {
             const categoryLabel = t.portfolio.categories[item.categoryKey];
 
             return (
-              <div key={item.id} className="col-sm-6 col-lg-4">
+              <div key={item.id} className="col-sm-6 col-lg-3">
                 <RevealBlock delay={idx % 3} className="h-100">
                   <article
                     className="portfolio-card d-flex flex-column"
@@ -121,7 +121,10 @@ export default function PortfolioGallery() {
                           <MapPin size={14} /> {itemText.location}
                         </span>
                         <span className="d-inline-flex align-items-center gap-1 fw-semibold">
-                          <Users size={14} /> {item.guestCount} {t.portfolio.guestsLabel}
+                          <Users size={14} />{' '}
+                          {item.guestCount <= 2
+                            ? t.portfolio.coupleOnlyLabel
+                            : `${item.guestCount} ${t.portfolio.guestsLabel}`}
                         </span>
                       </div>
                     </div>
@@ -133,7 +136,6 @@ export default function PortfolioGallery() {
         </div>
       </div>
 
-      {/* Preview Modal */}
       {modalItem && (
         <div
           className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
@@ -175,7 +177,10 @@ export default function PortfolioGallery() {
                   {t.portfolio.categories[modalItem.categoryKey]}
                 </span>
                 <span className="small fw-semibold" style={{ color: 'var(--sandalwood-muted)' }}>
-                  {t.portfolio.items[modalItem.id].location} • {modalItem.guestCount} {t.portfolio.guestsLabel}
+                  {t.portfolio.items[modalItem.id].location} •{' '}
+                  {modalItem.guestCount <= 2
+                    ? t.portfolio.coupleOnlyLabel
+                    : `${modalItem.guestCount} ${t.portfolio.guestsLabel}`}
                 </span>
               </div>
               <h3 id="portfolio-modal-title" className="h4 fw-bold mb-2">

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, PhoneCall } from 'lucide-react';
-import { BRAND_INFO } from '../data/eventData';
+import { BRAND_INFO } from '../data/packagesData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Navbar() {
@@ -8,7 +8,7 @@ export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
 
   const navLinks = [
-    { href: '#estimator', label: t.nav.estimator },
+    { href: '#packages', label: t.nav.packages },
     { href: '#portfolio', label: t.nav.portfolio },
     { href: '#availability', label: t.nav.availability },
     { href: '#tracker', label: t.nav.tracker },
@@ -20,7 +20,7 @@ export default function Navbar() {
         <div className="d-flex align-items-center justify-content-between gap-2">
           <a href="#top" className="brand-mark min-w-0">
             <span className="brand-emblem" aria-hidden="true">
-              NK
+              {lang === 'ta' ? 'உ' : 'U'}
             </span>
             <div className="min-w-0">
               <div className="brand-title text-truncate">{t.brand.name}</div>
@@ -37,7 +37,6 @@ export default function Navbar() {
           </div>
 
           <div className="d-flex align-items-center gap-2 flex-shrink-0">
-            {/* Sleek Segmented EN / தமிழ் Language Toggle */}
             <div
               className="lang-toggle-group"
               role="group"

@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarDays, Star, ArrowRight, CheckCircle2, Info } from 'lucide-react';
-import { THAI_SEASON_MONTHS, BRAND_INFO } from '../data/eventData';
+import { THAI_SEASON_MONTHS, BRAND_INFO } from '../data/packagesData';
+import { formatDisplayDate } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
-export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
-  const { t } = useLanguage();
+export default function AvailabilityCalendar({ selectedIsoDate, onSelectIsoDate }) {
+  const { lang, t } = useLanguage();
   const [activeMonthIndex, setActiveMonthIndex] = useState(0);
   const currentMonth = THAI_SEASON_MONTHS[activeMonthIndex];
   const currentMonthLocale = t.calendar.months[currentMonth.id];
@@ -13,22 +14,24 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
   const handleDayClick = (day) => {
     const isBooked = currentMonth.bookedDates.includes(day);
     if (isBooked) return;
-    const isAuspicious = currentMonth.auspiciousDates.includes(day);
-    onSelectDate({
-      monthId: currentMonth.id,
-      day,
-      isAuspicious,
-    });
+    const paddedDay = String(day).padStart(2, '0');
+    onSelectIsoDate(`${currentMonth.id}-${paddedDay}`);
   };
 
-  const selectedDateLabels = useMemo(() => {
-    if (!selectedDate) return null;
-    const monthMeta = t.calendar.months[selectedDate.monthId];
+  const selectedMeta = useMemo(() => {
+    if (!selectedIsoDate) return null;
+    const [year, month, dayStr] = selectedIsoDate.split('-');
+    const monthId = `${year}-${month}`;
+    const day = Number(dayStr);
+    const monthData = THAI_SEASON_MONTHS.find((m) => m.id === monthId);
+    const isAuspicious = monthData ? monthData.auspiciousDates.includes(day) : false;
+    const mLocale = t.calendar.months[monthId];
     return {
-      formatted: `${selectedDate.day} ${monthMeta.name} (${monthMeta.tamilMonth})`,
-      short: `${selectedDate.day} ${monthMeta.short} 2027`,
+      isAuspicious,
+      formatted: formatDisplayDate(selectedIsoDate, lang),
+      short: mLocale ? `${day} ${mLocale.short} 2027` : selectedIsoDate,
     };
-  }, [selectedDate, t]);
+  }, [selectedIsoDate, lang, t]);
 
   const leadingBlanks = Array.from({ length: currentMonth.startDayOfWeek });
   const daysArray = Array.from({ length: currentMonth.daysInMonth }, (_, i) => i + 1);
@@ -48,7 +51,6 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
         <div className="row g-4 align-items-stretch">
           <div className="col-lg-8">
             <RevealBlock className="silk-card p-3 p-md-4 h-100">
-              {/* Month Tabs */}
               <div className="d-flex flex-wrap gap-2 mb-4">
                 {THAI_SEASON_MONTHS.map((month, index) => {
                   const isActive = index === activeMonthIndex;
@@ -68,7 +70,6 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                 })}
               </div>
 
-              {/* Weekday Headers */}
               <div className="calendar-grid mb-2">
                 {t.calendar.weekdays.map((day) => (
                   <div key={day} className="calendar-weekday">
@@ -77,16 +78,16 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                 ))}
               </div>
 
-              {/* Calendar Grid */}
               <div className="calendar-grid">
                 {leadingBlanks.map((_, idx) => (
                   <div key={`blank-${idx}`} aria-hidden="true" />
                 ))}
                 {daysArray.map((day) => {
+                  const paddedDay = String(day).padStart(2, '0');
+                  const dayIso = `${currentMonth.id}-${paddedDay}`;
                   const isBooked = currentMonth.bookedDates.includes(day);
                   const isAuspicious = currentMonth.auspiciousDates.includes(day);
-                  const isSelected =
-                    selectedDate?.monthId === currentMonth.id && selectedDate?.day === day;
+                  const isSelected = selectedIsoDate === dayIso;
 
                   let statusClass = 'available';
                   if (isBooked) statusClass = 'booked';
@@ -127,7 +128,6 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                 })}
               </div>
 
-              {/* Legend */}
               <div className="d-flex flex-wrap gap-3 mt-4 pt-3 border-top small" style={{ borderColor: 'var(--border-warm)' }}>
                 <div className="d-flex align-items-center gap-2">
                   <span
@@ -154,12 +154,11 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
             </RevealBlock>
           </div>
 
-          {/* Pre-filled Booking / Quote Details Side Panel */}
           <div className="col-lg-4">
             <RevealBlock delay={1} className="silk-card p-4 h-100 d-flex flex-column justify-content-between">
               <div>
                 <h3 className="h5 fw-bold mb-2">{t.calendar.sideTitle}</h3>
-                {selectedDate && selectedDateLabels ? (
+                {selectedMeta ? (
                   <div
                     className="p-3 rounded-3 mb-3"
                     style={{
@@ -169,10 +168,10 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
                   >
                     <div className="d-flex align-items-center gap-2 fw-bold mb-1" style={{ color: 'var(--terracotta)' }}>
                       <CheckCircle2 size={18} className="flex-shrink-0" />
-                      <span>{selectedDateLabels.formatted}</span>
+                      <span>{selectedMeta.formatted}</span>
                     </div>
                     <div className="small" style={{ color: 'var(--espresso)' }}>
-                      {selectedDate.isAuspicious ? t.calendar.auspiciousDesc : t.calendar.openDesc}
+                      {selectedMeta.isAuspicious ? t.calendar.auspiciousDesc : t.calendar.openDesc}
                     </div>
                   </div>
                 ) : (
@@ -223,18 +222,18 @@ export default function AvailabilityCalendar({ selectedDate, onSelectDate }) {
 
               <div className="d-flex flex-column gap-2 pt-3 border-top" style={{ borderColor: 'var(--border-warm)' }}>
                 <a
-                  href="#estimator"
+                  href="#packages"
                   className="btn btn-terracotta d-inline-flex align-items-center justify-content-center gap-2"
                 >
                   <span>
                     {t.calendar.buildQuotePrefix}{' '}
-                    {selectedDateLabels ? selectedDateLabels.short : t.calendar.yourDateFallback}
+                    {selectedMeta ? selectedMeta.short : t.calendar.yourDateFallback}
                   </span>
                   <ArrowRight size={16} />
                 </a>
                 <a
                   href={`https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(
-                    t.calendar.whatsappHoldText(selectedDateLabels?.formatted)
+                    t.calendar.whatsappHoldText(selectedMeta?.formatted)
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

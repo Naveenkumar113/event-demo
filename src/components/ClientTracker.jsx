@@ -10,12 +10,11 @@ import {
   Trash2,
   Receipt,
 } from 'lucide-react';
-import { CLIENT_PROJECTS, BRAND_INFO } from '../data/eventData';
+import { CLIENT_PROJECTS, BRAND_INFO } from '../data/packagesData';
 import { formatINR } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
 
-// Deterministic 21x21 QR-style matrix SVG representing the brand UPI payment intent
 function UpiQrGraphic({ upiId }) {
   const size = 21;
   const cells = useMemo(() => {
@@ -97,9 +96,9 @@ export default function ClientTracker() {
     stageOverrides[project.bookingId] ?? project.currentStageIndex;
 
   const grossTotal =
+    project.billing.photographyTotal +
     project.billing.cateringTotal +
-    project.billing.decorTotal +
-    project.billing.photographyTotal;
+    project.billing.decorTotal;
   const netPayable = grossTotal - project.billing.discount;
   const balanceDue = Math.max(0, netPayable - project.billing.paidAdvance);
 
@@ -143,9 +142,9 @@ export default function ClientTracker() {
       ``,
       r.billingTitle,
       `--------------------------------------------`,
+      `${t.tracker.photoRow} : ${formatINR(project.billing.photographyTotal)}`,
       `${t.tracker.cateringRow} : ${formatINR(project.billing.cateringTotal)}`,
       `${t.tracker.decorRow} : ${formatINR(project.billing.decorTotal)}`,
-      `${t.tracker.photoRow} : ${formatINR(project.billing.photographyTotal)}`,
       `${t.tracker.discountRow} : -${formatINR(project.billing.discount)}`,
       `${t.tracker.netTotalRow} : ${formatINR(netPayable)}`,
       `${t.tracker.advancePaidRow} : ${formatINR(project.billing.paidAdvance)}`,
@@ -193,7 +192,6 @@ export default function ClientTracker() {
         </RevealBlock>
 
         <div className="row g-4">
-          {/* 5-Stage Progress Tracker */}
           <div className="col-lg-7">
             <RevealBlock className="silk-card p-3 p-md-4 h-100">
               <div
@@ -266,7 +264,6 @@ export default function ClientTracker() {
             </RevealBlock>
           </div>
 
-          {/* Billing Breakdown, UPI QR, Screenshot Upload & Summary Actions */}
           <div className="col-lg-5">
             <RevealBlock delay={1} className="silk-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
               <div>
@@ -280,16 +277,16 @@ export default function ClientTracker() {
                   style={{ backgroundColor: 'var(--ivory-cream)', border: '1px solid var(--border-warm)' }}
                 >
                   <div className="d-flex justify-content-between py-1 gap-2">
+                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.photoRow}</span>
+                    <span className="fw-semibold">{formatINR(project.billing.photographyTotal)}</span>
+                  </div>
+                  <div className="d-flex justify-content-between py-1 gap-2">
                     <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.cateringRow}</span>
                     <span className="fw-semibold">{formatINR(project.billing.cateringTotal)}</span>
                   </div>
                   <div className="d-flex justify-content-between py-1 gap-2">
                     <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.decorRow}</span>
                     <span className="fw-semibold">{formatINR(project.billing.decorTotal)}</span>
-                  </div>
-                  <div className="d-flex justify-content-between py-1 gap-2">
-                    <span style={{ color: 'var(--sandalwood-muted)' }}>{t.tracker.photoRow}</span>
-                    <span className="fw-semibold">{formatINR(project.billing.photographyTotal)}</span>
                   </div>
                   <div className="d-flex justify-content-between py-1 gap-2" style={{ color: 'var(--leaf-green)' }}>
                     <span>{t.tracker.discountRow}</span>
@@ -315,7 +312,6 @@ export default function ClientTracker() {
                   </div>
                 </div>
 
-                {/* UPI QR Block + Screenshot Upload */}
                 <div className="p-3 rounded-3 border mb-3" style={{ borderColor: 'var(--border-warm)' }}>
                   <div className="d-flex flex-column flex-sm-row align-items-center gap-3">
                     <UpiQrGraphic upiId={BRAND_INFO.upiId} />
@@ -338,7 +334,6 @@ export default function ClientTracker() {
                     </div>
                   </div>
 
-                  {/* Screenshot Upload Preview */}
                   <div className="mt-3 pt-3 border-top no-print" style={{ borderColor: 'var(--border-warm)' }}>
                     <label
                       htmlFor="payment-proof-upload"
@@ -389,7 +384,6 @@ export default function ClientTracker() {
                 </div>
               </div>
 
-              {/* Printable / Downloadable Summary Buttons */}
               <div className="d-flex flex-wrap gap-2 no-print">
                 <button
                   type="button"

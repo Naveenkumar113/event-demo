@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { LanguageProvider } from './i18n/LanguageContext';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import MenuEstimator from './components/MenuEstimator';
+import PackageBuilder from './components/PackageBuilder';
 import PortfolioGallery from './components/PortfolioGallery';
 import AvailabilityCalendar from './components/AvailabilityCalendar';
 import ClientTracker from './components/ClientTracker';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedIsoDate, setSelectedIsoDate] = useState('2027-01-18');
 
   return (
     <LanguageProvider>
@@ -17,14 +17,14 @@ export default function App() {
         <Navbar />
         <main className="flex-grow-1">
           <HeroSection />
-          <MenuEstimator
-            selectedDate={selectedDate}
-            onClearDate={() => setSelectedDate(null)}
+          <PackageBuilder
+            selectedIsoDate={selectedIsoDate}
+            onChangeIsoDate={setSelectedIsoDate}
           />
           <PortfolioGallery />
           <AvailabilityCalendar
-            selectedDate={selectedDate}
-            onSelectDate={(dateObj) => setSelectedDate(dateObj)}
+            selectedIsoDate={selectedIsoDate}
+            onSelectIsoDate={setSelectedIsoDate}
           />
           <ClientTracker />
         </main>

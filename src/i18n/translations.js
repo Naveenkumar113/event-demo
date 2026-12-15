@@ -1,15 +1,15 @@
 export const TRANSLATIONS = {
   en: {
     brand: {
-      name: 'NK EVENTS & CATERING',
+      name: 'UTSAV EVENTS & CATERING',
       studioBadge: 'by Naveen Designs',
       credit: 'Crafted by Naveen Designs',
       copyright: 'All rights reserved.',
       tagline:
-        'Traditional South Indian wedding catering, floral mandap architecture, and candid editorial photography crafted with warmth and precision across Tamil Nadu.',
+        'South Indian wedding photography, aerial coverage, heirloom albums, banana leaf feasts, and floral mandap craftsmanship curated seamlessly across Tamil Nadu.',
     },
     nav: {
-      estimator: 'Budget Estimator',
+      packages: 'Packages & Quote',
       portfolio: 'Portfolio',
       availability: '2027 Dates',
       tracker: 'Client Tracker',
@@ -19,181 +19,211 @@ export const TRANSLATIONS = {
       langSwitchAria: 'Switch language',
     },
     hero: {
-      kicker: 'South Indian Wedding Craftsmanship',
-      headlinePrefix: 'Heirloom Feasts, Floral Mandaps &',
-      headlineHighlight: 'Timeless Celebrations',
+      kicker: 'South Indian Wedding Photography, Catering & Events',
+      headlinePrefix: 'Timeless Wedding Stories, Grand Mandaps &',
+      headlineHighlight: 'Heirloom Feasts',
       subheadline:
-        'From 24-course banana leaf Kalyana Virundhu and live saffron jalebi counters to marigold-jasmine mandap architecture and candid muhurtham stories—curated seamlessly under one roof by Naveen Designs.',
-      ctaEstimator: 'Estimate Menu & Budget',
+        'Build your custom wedding celebration package—from candid storytelling, pre-wedding shoots, aerial drone coverage, and heirloom albums to 24-course banana leaf feasts and floral mandap decor.',
+      ctaPackages: 'Build Wedding Package',
       ctaAvailability: 'Check 2027 Thai Dates',
       statWeddingsNum: '450+',
-      statWeddingsLabel: 'Weddings Hosted',
-      statCoursesNum: '24+',
-      statCoursesLabel: 'Leaf Virundhu Courses',
+      statWeddingsLabel: 'Weddings Captured',
+      statPackagesNum: '7 Custom',
+      statPackagesLabel: 'Photo & Feast Modules',
       statCitiesNum: '4 Cities',
-      statCitiesLabel: 'TN Heritage Venues',
-      imageAlt: 'Grand South Indian wedding banquet and floral marigold mandapam',
-      floatingTitle: 'Thai Season 2027 Bookings Open',
-      floatingSubtitle: 'All-in Catering, Mandap Decor & Photo Teams',
+      statCitiesLabel: 'Tamil Nadu Coverage',
+      imageAlt: 'Romantic South Indian wedding ceremony inside a sunlit floral mandapam',
+      floatingTitle: '2027 Thai Muhurtham Packages Open',
+      floatingSubtitle: 'Photography, Pre-Wedding, Drone & Banana Leaf Catering',
     },
-    estimator: {
-      kicker: 'Interactive Menu & Budget Estimator',
-      title: 'Plan Your Feast & Celebration Budget',
+    builder: {
+      kicker: 'Interactive Wedding Package & Budget Builder',
+      title: 'Select Your Marriage Date & Wedding Packages',
       subtitle:
-        'Select your muhurtham session, adjust guest count, and customize catering, mandap decor, and photography packages for an instant Indian Rupee estimate.',
-      dateBannerLabel: 'Selected Date Included in Quote:',
-      auspiciousTag: '(Auspicious Muhurtham)',
-      changeDateBtn: 'Change Date',
-      guestLabel: 'Expected Guest Count',
-      guestHint: 'Slide or step between 100 and 2,000 guests',
+        'Pick your marriage date, toggle photography, pre-wedding, drone, album, and catering add-ons, adjust days or guest count, and send your complete quote on WhatsApp.',
+      datePickerLabel: 'Select Your Marriage / Event Date',
+      datePickerHelper: 'Choose any calendar date or tap a quick 2027 Thai Muhurtham date below:',
+      quickDatesLabel: 'Quick 2027 Thai Season Dates',
+      statusOpen: 'Open & Available',
+      statusReserved: 'Reserved Slot',
+      statusAuspiciousTag: 'Auspicious Muhurtham',
+      noDateSelected: 'No date picked yet — choose a date to verify availability',
+      sessionHeading: 'Celebration Session',
+      guestHeading: 'Catering Guest Count',
+      guestHint: 'Applies to per-guest catering & live counters (100 to 2,000 guests)',
       guestsUnit: 'Guests',
       decreaseGuestsAria: 'Decrease guests by 50',
       increaseGuestsAria: 'Increase guests by 50',
-      chooseSession: 'Choose Wedding Session',
-      addedBadge: 'Added',
-      addBadge: 'Add',
-      perGuestUnit: '/ guest',
-      flatPackageUnit: 'flat',
-      summaryTitle: 'Live Celebration Quote',
+      photoGroupTitle: 'Photography, Pre-Wedding, Drone & Album Packages',
+      cateringGroupTitle: 'Optional Catering & Floral Mandap Add-ons',
+      addPackageBtn: 'Add Package',
+      removePackageBtn: 'Added',
+      daysLabel: 'Coverage Days',
+      sessionsLabel: 'Shoot Sessions',
+      daySingular: 'day',
+      dayPlural: 'days',
+      sessionSingular: 'session',
+      sessionPlural: 'sessions',
+      perDaySuffix: '/ day',
+      perSessionSuffix: '/ session',
+      perGuestSuffix: '/ guest',
+      flatSuffix: 'package',
+      summaryTitle: 'Your Wedding Package Summary',
       selectedBadgeSuffix: 'selected',
-      totalInvestmentLabel: 'Estimated Total Investment',
-      approxPerGuestPrefix: 'Approx.',
-      approxPerGuestMid: 'overall per guest',
+      totalEstimateLabel: 'Estimated Package Total',
+      marriageDateRow: 'Marriage Date',
+      dateNotSet: 'Flexible (2027)',
+      dateStatusRow: 'Date Status',
       sessionRow: 'Session',
-      cateringRow: 'Catering & Counters',
-      decorPhotoRow: 'Decor & Photo Packages',
-      preferredDateRow: 'Preferred Date',
-      includedHeading: 'Included Selections',
-      emptySelectionHint: 'Select at least one service card to build your estimate.',
-      whatsappBtn: 'Send Quote on WhatsApp',
-      whatsappHintPrefix: 'Pre-fills guest count, selected menu &',
-      whatsappHintSuffix: 'estimate',
+      guestsRow: 'Guest Count',
+      photoSubtotalRow: 'Photography & Albums',
+      cateringSubtotalRow: 'Catering & Mandap Decor',
+      includedHeading: 'Selected Modules',
+      emptySelectionHint: 'Select at least one package above to calculate your estimate.',
+      whatsappBtn: 'Send Package & Date on WhatsApp',
+      whatsappHint: 'Sends your marriage date, selected packages & ₹ total in English',
       sessions: {
-        'muhurtham-breakfast': {
-          label: 'Muhurtham Breakfast',
-          timing: '6:30 AM – 10:00 AM',
-          tagline: 'Ghee Pongal, Medu Vada, Mini Tiffin & Filter Kaapi',
+        'muhurtham-morning': {
+          label: 'Muhurtham Ceremony',
+          timing: '6:00 AM – 11:30 AM',
         },
         'wedding-feast-lunch': {
-          label: 'Wedding Feast Lunch',
-          timing: '11:30 AM – 3:00 PM',
-          tagline: '24-Course Banana Leaf Kalyana Virundhu & Elaneer Payasam',
+          label: 'Wedding & Feast Lunch',
+          timing: '9:00 AM – 3:00 PM',
         },
-        'reception-dinner': {
-          label: 'Reception Dinner',
-          timing: '7:00 PM – 10:30 PM',
-          tagline: 'Grand Banquet Spread, Live Counters & Artisanal Desserts',
+        'reception-evening': {
+          label: 'Grand Evening Reception',
+          timing: '6:00 PM – 10:30 PM',
         },
       },
-      items: {
-        'banana-leaf-feast': {
+      packages: {
+        'candid-photography': {
+          title: 'Candid Photography Package',
+          description:
+            'Expressive natural storytelling moments, getting-ready portraits, oonjal laughter, and joyful family emotions.',
+        },
+        'prewedding-shoot': {
+          title: 'Pre-Wedding Shoot Package',
+          description:
+            'Golden-hour outdoor or heritage temple-architecture couple session with styling guidance and curated highlight gallery.',
+        },
+        'drone-coverage': {
+          title: 'Drone Coverage Package',
+          description:
+            'Sweeping aerial perspectives of your heritage venue, baraat procession, mandap architecture, and grand celebration.',
+        },
+        'traditional-album': {
+          title: 'Traditional Ceremony & Album Package',
+          description:
+            'Complete Vedic ritual coverage paired with a handcrafted linen-bound heirloom layflat wedding photo album.',
+        },
+        'banana-feast': {
           title: 'Traditional Banana Leaf Feast',
           description:
-            'Authentic 24-item Kalyana Virundhu served on fresh green banana leaves with brass-vessel service and filter coffee.',
+            'Authentic 24-item Kalyana Virundhu served on fresh green banana leaves with brass-vessel service and filter kaapi.',
         },
-        'live-jalebi-dosa': {
-          title: 'Live Jalebi & Dosa Counter',
-          description:
-            'Piping hot saffron jalebis, crisp ghee roast dosa stations, and artisanal South Indian chaat counters.',
-        },
-        'welcome-drinks': {
-          title: 'Welcome Drinks & Panakam Bar',
-          description:
-            'Chilled tender coconut, rose milk, jaggery panakam, and spiced buttermilk served in brass kulhads.',
-        },
-        'sweets-desserts': {
-          title: 'Signature Sweets & Desserts',
-          description:
-            'Elaneer payasam, Tirunelveli wheat halwa, Mysore pak, and roasted cashew badam burfi.',
-        },
-        'stage-mandap-decor': {
+        'mandap-decor': {
           title: 'Stage & Floral Mandap Decor',
           description:
-            'Fresh marigold & Madurai jasmine garlands, heritage wooden pillars, brass kuthuvilakku lamps & floral backdrop.',
+            'Fresh orange marigold and Madurai jasmine garlands, carved heritage pillars, brass kuthuvilakku lamps, and silk drapes.',
         },
-        'candid-photography': {
-          title: 'Candid Wedding Photography & Film',
+        'live-counters': {
+          title: 'Live Jalebi, Dosa & Chaat Counters',
           description:
-            'Dual candid & traditional cinematographers capturing muhurtham rituals, family portraits, and highlight reels.',
+            'Piping hot saffron jalebis, crisp ghee roast dosa stations, and artisanal reception counters.',
         },
       },
     },
     portfolio: {
       kicker: 'Digital Portfolio Showcase',
-      title: 'Curated Feasts, Mandaps & Moments',
+      title: 'Unique Moments Across Photography, Drone & Feasts',
       subtitle:
-        'Browse real setups by category with instant full-frame previews—organized cleanly for families planning from anywhere.',
+        'Every card features a distinct real-world showcase—tap any frame to inspect full-resolution details.',
       closeModalAria: 'Close preview',
       guestsLabel: 'Guests',
+      coupleOnlyLabel: 'Couple Portrait',
       categories: {
         all: 'All',
-        catering: 'Catering',
-        mandap: 'Mandap Decor',
-        counters: 'Live Counters',
         photography: 'Photography',
+        prewedding: 'Pre-Wedding',
+        drone: 'Drone & Aerial',
+        catering_decor: 'Catering & Decor',
       },
       items: {
-        'port-1': {
-          title: 'Chettinad Courtyard Banquet & Mandap',
+        'port-hero': {
+          title: 'Sunlit Heritage Mandapam Ceremony',
           location: 'Chennai',
           description:
-            'Sunlit heritage courtyard draped in raw ivory silk, cascading orange marigold strands, and antique brass oil lamps.',
+            'Sacred muhurtham blessings beneath cascading marigold and jasmine garlands with joyful petal showers.',
         },
-        'port-2': {
-          title: '24-Course Kalyana Virundhu on Banana Leaf',
+        'port-candid': {
+          title: 'Candid Oonjal & Family Emotions',
+          location: 'Madurai',
+          description:
+            'Unscripted laughter and warm family expressions captured in natural Kanjeevaram silk hues.',
+        },
+        'port-prewedding': {
+          title: 'Golden Hour Colonnade Pre-Wedding',
+          location: 'Mahabalipuram',
+          description:
+            'Serene heritage stone-pillared corridor and lotus pond couple portraits bathed in sunset warmth.',
+        },
+        'port-drone': {
+          title: 'Sweeping Aerial Courtyard Venue View',
           location: 'Thanjavur',
           description:
-            'Traditional multi-course feast with paruppu nei, avial, mango pachadi, crispy appalam, and warm elaneer payasam.',
+            'Bird’s-eye aerial framing showcasing the grand mandapam, dining pavilion, and festive gathering.',
         },
-        'port-3': {
-          title: 'Live Saffron Jalebi & Ghee Roast Counter',
-          location: 'Coimbatore',
-          description:
-            'Festive evening reception counter lined with brass vessels, live jalebi swirls, and crisp masala dosas.',
-        },
-        'port-4': {
-          title: 'Madurai Jasmine & Marigold Kalyana Mandapam',
+        'port-album': {
+          title: 'Sacred Rituals & Linen Heirloom Album',
           location: 'Trichy',
           description:
-            'Hand-woven jasmine curtain backdrop paired with lotus-filled brass urlis and sculpted temple pillars.',
+            'Traditional homam rituals preserved forever inside a handcrafted fine-art layflat wedding album.',
         },
-        'port-5': {
-          title: 'Golden Hour Muhurtham Candid Stories',
-          location: 'Chennai',
+        'port-feast': {
+          title: '24-Course Banana Leaf Kalyana Virundhu',
+          location: 'Thanjavur',
           description:
-            'Timeless editorial frames of silk kanjeevaram moments, oonjal laughter, and celebratory rose petal showers.',
+            'Fresh green banana leaf spread with paruppu nei, avial, mango pachadi, elaneer payasam, and brass filter coffee.',
         },
-        'port-6': {
-          title: 'Royal Brass Tiffin & Filter Kaapi Morning',
+        'port-mandap': {
+          title: 'Marigold & Madurai Jasmine Stage Architecture',
+          location: 'Trichy',
+          description:
+            'Carved wooden pillars wrapped in dense jasmine strands, lotus urlis, and warm ivory silk backdrops.',
+        },
+        'port-counters': {
+          title: 'Festive Live Saffron Jalebi & Dosa Station',
           location: 'Coimbatore',
           description:
-            'Aromatic degree filter coffee served in gleaming brass davara tumblers alongside crisp medu vada and pongal.',
+            'Evening reception live culinary counter glowing with brass chafing vessels and warm fairy lights.',
         },
       },
     },
     calendar: {
       kicker: 'Thai Season 2027 Muhurtham Calendar',
-      title: 'Check Wedding Date Availability (Jan – Mar 2027)',
+      title: 'Check 2027 Wedding Date Availability (Jan – Mar)',
       subtitle:
-        'Click any Available or Auspicious Muhurtham date to pre-fill your quote and lock your family’s celebration slot.',
+        'Click any open or auspicious date to sync it directly with your Marriage Date & Package Builder.',
       weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-      bookedBadge: 'Booked',
+      bookedBadge: 'Reserved',
       legendAuspicious: 'Auspicious Muhurtham',
-      legendAvailable: 'Available',
-      legendBooked: 'Already Booked',
-      sideTitle: 'Selected Date Summary',
+      legendAvailable: 'Open',
+      legendBooked: 'Reserved',
+      sideTitle: 'Selected Date Status',
       auspiciousDesc:
-        'Subha Muhurtham date — high demand slot! Kitchen & floral crew currently open.',
-      openDesc:
-        'Open celebration date — full catering, mandap decor & photo team available.',
+        'Subha Muhurtham date — high demand slot! Photography, drone & catering crews open.',
+      openDesc: 'Open celebration date — complete photography, mandap decor & catering team open.',
       emptyHint:
-        'Tap any open date in the calendar to attach it directly to your budget quote and inquiry form.',
+        'Tap any open date in the calendar to attach it to your Package Builder and WhatsApp inquiry.',
       highlightsLabel: 'Muhurtham Highlights',
-      buildQuotePrefix: 'Build Quote for',
+      buildQuotePrefix: 'Configure Packages for',
       yourDateFallback: 'Your Date',
       holdDateBtn: 'Hold Date via WhatsApp',
       whatsappHoldText: (dateLabel) =>
-        `Namaskaram! Checking booking availability for ${dateLabel || 'Thai Season 2027'}.`,
+        `Namaskaram UTSAV EVENTS & CATERING! Checking package availability for ${
+          dateLabel || 'Thai Season 2027'
+        }.`,
       months: {
         '2027-01': { name: 'January 2027', short: 'Jan', tamilMonth: 'Margazhi / Thai' },
         '2027-02': { name: 'February 2027', short: 'Feb', tamilMonth: 'Thai / Maasi' },
@@ -204,7 +234,7 @@ export const TRANSLATIONS = {
       kicker: 'Self-Service Client Project Tracker',
       title: 'Live Wedding Milestone & Billing Portal',
       subtitle:
-        'Families can track all 5 execution stages, inspect itemized billing, pay via UPI QR, upload payment screenshots, and download receipts anytime.',
+        'Track all 5 execution stages, inspect itemized photography & catering billing, pay via UPI QR, upload payment screenshots, and download receipts.',
       bookingIdLabel: 'Booking ID',
       guestsLabel: 'Guests',
       stagePrefix: 'Stage',
@@ -212,9 +242,9 @@ export const TRANSLATIONS = {
       previewTip: 'Tip: Click any numbered milestone node above to preview stage transitions.',
       previewStageAria: 'Set stage preview to',
       billingHeading: 'Billing & UPI Payment',
-      cateringRow: 'Catering & Service',
+      photoRow: 'Photography, Drone & Album',
+      cateringRow: 'Catering & Live Counters',
       decorRow: 'Stage & Floral Mandap',
-      photoRow: 'Photography & Film',
       discountRow: 'Combo Privilege Discount',
       netTotalRow: 'Net Event Total',
       advancePaidRow: 'Advance Paid',
@@ -228,7 +258,7 @@ export const TRANSLATIONS = {
       printBtn: 'Print Summary',
       downloadBtn: 'Download Receipt',
       projects: {
-        'NK-2027-0118': {
+        'UTSAV-2027-0118': {
           tabLabel: 'Ananya (0118)',
           coupleName: 'Ananya & Karthik Sundaram',
           venue: 'Sri Kapaleeshwarar Heritage Mandapam, Chennai',
@@ -242,26 +272,26 @@ export const TRANSLATIONS = {
             {
               title: 'Menu & Decor Finalized',
               date: '28 Nov 2026',
-              note: '24-course Banana Leaf Virundhu & Marigold-Jasmine Mandap approved.',
+              note: 'Candid + Drone + Album + 24-course Virundhu & Jasmine Mandap finalized.',
             },
             {
               title: 'Team Assigned',
               date: '12 Dec 2026',
-              note: 'Head Master Chef Natarajan, Floral Lead & 2-cam Photo Crew assigned.',
+              note: 'Lead Candid Photographer, Drone Pilot, Master Chef & Floral Lead assigned.',
             },
             {
               title: 'Event Day Setup',
               date: '17 Jan 2027',
-              note: 'Mandap floral rigging, brass lamp placement & kitchen setup at venue.',
+              note: 'Mandap floral rigging, pre-event venue check & kitchen setup at venue.',
             },
             {
               title: 'Settlement & Feedback',
               date: '19 Jan 2027',
-              note: 'Final guest count reconciliation, balance settlement & family review.',
+              note: 'Final settlement, raw photo preview link & heirloom album production start.',
             },
           ],
         },
-        'NK-2027-0211': {
+        'UTSAV-2027-0211': {
           tabLabel: 'Meenakshi (0211)',
           coupleName: 'Meenakshi & Vikramaditya Rao',
           venue: 'Kaveri Courtyard Pavilion, Trichy',
@@ -270,27 +300,27 @@ export const TRANSLATIONS = {
             {
               title: 'Advance & Date Locked',
               date: '02 Nov 2026',
-              note: 'Morning Muhurtham + Lunch Virundhu slot confirmed.',
+              note: 'Morning Muhurtham + Pre-Wedding & Virundhu slot confirmed.',
             },
             {
               title: 'Menu & Decor Finalized',
               date: '09 Dec 2026',
-              note: 'Tasting complete. Live Jalebi counter & Chettinad sweet platter added.',
+              note: 'Golden-hour Mahabalipuram pre-wedding shoot & sadya tasting completed.',
             },
             {
               title: 'Team Assigned',
               date: '18 Jan 2027',
-              note: 'Scheduled assignment of catering captains and floral decorators.',
+              note: 'Scheduled assignment of camera unit, catering captains & floral decorators.',
             },
             {
               title: 'Event Day Setup',
               date: '10 Feb 2027',
-              note: 'Pre-event venue walkthrough and mandap floral draping.',
+              note: 'Pre-event venue lighting test and mandap floral draping.',
             },
             {
               title: 'Settlement & Feedback',
               date: '12 Feb 2027',
-              note: 'Post-wedding closure and digital photo gallery handover.',
+              note: 'Post-wedding closure and digital gallery + album handover.',
             },
           ],
         },
@@ -315,31 +345,31 @@ export const TRANSLATIONS = {
       whatsappCta: 'Chat on WhatsApp',
     },
     whatsapp: {
-      greeting: 'Namaskaram NK EVENTS & CATERING!',
-      intro: 'I would like a personalized wedding quote:',
-      preferredDate: 'Preferred Date',
+      greeting: 'Namaskaram UTSAV EVENTS & CATERING!',
+      intro: 'I would like a personalized wedding package quote:',
+      marriageDate: 'Marriage / Event Date',
       flexibleDate: 'Flexible (Thai Season 2027)',
       session: 'Session',
-      guestCount: 'Guest Count',
+      guestCount: 'Catering Guest Count',
       guestsUnit: 'guests',
-      selectedServices: 'Selected Services',
-      customInquiry: 'Custom Package Inquiry',
-      estimatedBudget: 'Estimated Budget',
-      closing: 'Kindly share availability and a detailed menu proposal.',
+      selectedPackages: 'Selected Wedding Packages & Add-ons',
+      customInquiry: 'Custom Wedding Package Inquiry',
+      estimatedTotal: 'Estimated Total',
+      closing: 'Kindly confirm date availability and share a detailed proposal.',
     },
   },
 
   ta: {
     brand: {
-      name: 'NK ஈவென்ட்ஸ் & கேட்டரிங்',
+      name: 'உத்சவ் ஈவென்ட்ஸ் & கேட்டரிங்',
       studioBadge: 'நவீன் டிசைன்ஸ் வழங்கும்',
       credit: 'நவீன் டிசைன்ஸ் (Naveen Designs) உருவாக்கம்',
       copyright: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
       tagline:
-        'தமிழ்நாடு முழுவதும் பாரம்பரிய தென்னிந்திய திருமண விருந்து, பூ மண்டப அலங்காரம் மற்றும் இயல்பான திருமணப் புகைப்படக் கலையை அன்புடன் வழங்குகிறோம்.',
+        'தென்னிந்திய திருமணப் புகைப்படம், ட்ரோன் காட்சிப்பதிவு, பாரம்பரிய ஆல்பம், வாழை இலை விருந்து மற்றும் பூ மண்டப அலங்காரத்தை தமிழ்நாடு முழுவதும் அன்புடன் வழங்குகிறோம்.',
     },
     nav: {
-      estimator: 'பட்ஜெட் கணிப்பான்',
+      packages: 'தொகுப்புகள்',
       portfolio: 'படத்தொகுப்பு',
       availability: '2027 தேதிகள்',
       tracker: 'நிகழ்வு நிலை',
@@ -349,181 +379,212 @@ export const TRANSLATIONS = {
       langSwitchAria: 'மொழியை மாற்றவும்',
     },
     hero: {
-      kicker: 'தென்னிந்திய திருமணக் கலைநயம்',
-      headlinePrefix: 'பாரம்பரிய வாழை இலை விருந்து, பூ மண்டபம் &',
-      headlineHighlight: 'மறக்க முடியாத கொண்டாட்டங்கள்',
+      kicker: 'தென்னிந்திய திருமணப் புகைப்படம், விருந்து & நிகழ்வுகள்',
+      headlinePrefix: 'மறக்க முடியாத திருமணத் தருணங்கள், பூ மண்டபம் &',
+      headlineHighlight: 'பாரம்பரிய விருந்து',
       subheadline:
-        '24 வகை அறுசுவை வாழை இலை கல்யாண விருந்து, லைவ் குங்குமப்பூ ஜிலேபி கவுண்டர்கள், மல்லிகை-சாமந்தி மண்டப அலங்காரம் மற்றும் முகூர்த்தப் புகைப்படங்கள் — அனைத்தும் நவீன் டிசைன்ஸ் மூலம் ஒரே இடத்தில்.',
-      ctaEstimator: 'உணவு & பட்ஜெட் கணக்கிட',
+        'கேண்டிட் புகைப்படம், ப்ரீ-வெட்டிங் ஷூட், ட்ரோன் காட்சிப்பதிவு மற்றும் பிரத்யேக ஆல்பம் முதல் 24 வகை வாழை இலை விருந்து மற்றும் மண்டப அலங்காரம் வரை — உங்கள் திருமணத் தொகுப்பை இங்கே உருவாக்குங்கள்.',
+      ctaPackages: 'திருமணத் தொகுப்பைத் தேர்வு செய்க',
       ctaAvailability: '2027 தை மாத தேதிகள் பார்க்க',
       statWeddingsNum: '450+',
       statWeddingsLabel: 'திருமணங்கள்',
-      statCoursesNum: '24+',
-      statCoursesLabel: 'வாழை இலை வகைகள்',
+      statPackagesNum: '7 சிறப்பு',
+      statPackagesLabel: 'புகைப்பட & விருந்து பிரிவுகள்',
       statCitiesNum: '4 நகரங்கள்',
       statCitiesLabel: 'தமிழ்நாடு சேவை',
-      imageAlt: 'பாரம்பரிய தென்னிந்திய திருமண விருந்து மற்றும் பூ மண்டப அலங்காரம்',
-      floatingTitle: 'தை மாதம் 2027 முன்பதிவுகள் ஆரம்பம்',
-      floatingSubtitle: 'சமையல், மண்டப அலங்காரம் & புகைப்படக் குழு',
+      imageAlt: 'பாரம்பரிய தென்னிந்திய திருமண முகூர்த்த தருணம் மற்றும் பூ மண்டபம்',
+      floatingTitle: '2027 தை முகூர்த்த தொகுப்புகள் திறக்கப்பட்டுள்ளன',
+      floatingSubtitle: 'கேண்டிட், ப்ரீ-வெட்டிங், ட்ரோன் & வாழை இலை விருந்து',
     },
-    estimator: {
-      kicker: 'உணவு & பட்ஜெட் கணிப்பான்',
-      title: 'உங்கள் விருந்து மற்றும் நிகழ்வு பட்ஜெட்டை திட்டமிடுங்கள்',
+    builder: {
+      kicker: 'திருமணத் தேதி & தொகுப்பு வடிவமைப்பான்',
+      title: 'உங்கள் திருமணத் தேதி & சிறப்புத் தொகுப்புகளைத் தேர்ந்தெடுக்கவும்',
       subtitle:
-        'முகூர்த்த வேளை மற்றும் விருந்தினர் எண்ணிக்கையைத் தேர்ந்தெடுத்து, சமையல், மண்டப அலங்காரம் மற்றும் புகைப்படத் தொகுப்புகளுக்கான உடனடி ₹ மதிப்பீட்டைப் பெறுங்கள்.',
-      dateBannerLabel: 'மதிப்பீட்டில் இணைக்கப்பட்ட தேதி:',
-      auspiciousTag: '(சுப முகூர்த்த நாள்)',
-      changeDateBtn: 'தேதியை மாற்ற',
-      guestLabel: 'எதிர்பார்க்கப்படும் விருந்தினர்கள்',
-      guestHint: '100 முதல் 2,000 விருந்தினர்கள் வரை தேர்வு செய்யலாம்',
+        'உங்கள் திருமணத் தேதியைத் தேர்ந்தெடுத்து, கேண்டிட் புகைப்படம், ப்ரீ-வெட்டிங், ட்ரோன், ஆல்பம் மற்றும் விருந்து சேவைகளைச் சேர்த்து உடனடி ₹ மதிப்பீட்டை வாட்ஸ்அப்பில் அனுப்புங்கள்.',
+      datePickerLabel: 'உங்கள் திருமண / நிகழ்வு தேதியைத் தேர்ந்தெடுக்கவும்',
+      datePickerHelper: 'காலண்டர் தேதியைத் தேர்ந்தெடுக்கவும் அல்லது கீழே உள்ள 2027 தை முகூர்த்த தேதிகளைத் தட்டவும்:',
+      quickDatesLabel: 'விரைவு 2027 தை முகூர்த்த தேதிகள்',
+      statusOpen: 'கிடைக்கும் (Open)',
+      statusReserved: 'முன்பதிவு செய்யப்பட்டது',
+      statusAuspiciousTag: 'சுப முகூர்த்த நாள்',
+      noDateSelected: 'தேதி இன்னும் தேர்ந்தெடுக்கப்படவில்லை — இருப்பை அறிய தேதியைத் தேர்வு செய்யவும்',
+      sessionHeading: 'நிகழ்வு வேளை',
+      guestHeading: 'விருந்தினர் எண்ணிக்கை (கேட்டரிங்)',
+      guestHint: 'வாழை இலை விருந்து & லைவ் கவுண்டர்களுக்குப் பொருந்தும் (100 – 2,000 நபர்கள்)',
       guestsUnit: 'விருந்தினர்கள்',
       decreaseGuestsAria: '50 விருந்தினர்களைக் குறைக்க',
       increaseGuestsAria: '50 விருந்தினர்களைக் கூட்ட',
-      chooseSession: 'திருமண வேளையைத் தேர்ந்தெடுக்கவும்',
-      addedBadge: 'சேர்க்கப்பட்டது',
-      addBadge: 'சேர்க்க',
-      perGuestUnit: '/ நபர்',
-      flatPackageUnit: 'மொத்தத் தொகுப்பு',
-      summaryTitle: 'நேரடி கொண்டாட்ட மதிப்பீடு',
+      photoGroupTitle: 'புகைப்படம், ப்ரீ-வெட்டிங், ட்ரோன் & ஆல்பம் தொகுப்புகள்',
+      cateringGroupTitle: 'கூடுதல் வாழை இலை விருந்து & மண்டப அலங்காரம்',
+      addPackageBtn: 'தொகுப்பைச் சேர்க்க',
+      removePackageBtn: 'சேர்க்கப்பட்டது',
+      daysLabel: 'நாட்கள்',
+      sessionsLabel: 'ஷூட் அமர்வுகள்',
+      daySingular: 'நாள்',
+      dayPlural: 'நாட்கள்',
+      sessionSingular: 'அமர்வு',
+      sessionPlural: 'அமர்வுகள்',
+      perDaySuffix: '/ நாள்',
+      perSessionSuffix: '/ அமர்வு',
+      perGuestSuffix: '/ நபர்',
+      flatSuffix: 'தொகுப்பு',
+      summaryTitle: 'உங்கள் திருமணத் தொகுப்புச் சுருக்கம்',
       selectedBadgeSuffix: 'தேர்வுகள்',
-      totalInvestmentLabel: 'மதிப்பிடப்பட்ட மொத்த செலவு',
-      approxPerGuestPrefix: 'சராசரியாக நபர் ஒருவருக்கு',
-      approxPerGuestMid: '',
+      totalEstimateLabel: 'மதிப்பிடப்பட்ட மொத்தத் தொகை',
+      marriageDateRow: 'திருமணத் தேதி',
+      dateNotSet: 'நெகிழ்வான தேதி (2027)',
+      dateStatusRow: 'தேதி நிலை',
       sessionRow: 'வேளை',
-      cateringRow: 'சமையல் & கவுண்டர்கள்',
-      decorPhotoRow: 'அலங்காரம் & புகைப்படம்',
-      preferredDateRow: 'விரும்பிய தேதி',
-      includedHeading: 'தேர்ந்தெடுக்கப்பட்ட சேவைகள்',
-      emptySelectionHint: 'மதிப்பீட்டைப் பெற குறைந்தபட்சம் ஒரு சேவையையாவது தேர்ந்தெடுக்கவும்.',
-      whatsappBtn: 'வாட்ஸ்அப்பில் மதிப்பீடு அனுப்ப',
-      whatsappHintPrefix: 'விருந்தினர் எண்ணிக்கை, உணவுப் பட்டியல் &',
-      whatsappHintSuffix: 'மதிப்பீடு உடனே நிரப்பப்படும்',
+      guestsRow: 'விருந்தினர்கள்',
+      photoSubtotalRow: 'புகைப்படம் & ஆல்பம்',
+      cateringSubtotalRow: 'விருந்து & மண்டப அலங்காரம்',
+      includedHeading: 'தேர்ந்தெடுத்த சேவைகள்',
+      emptySelectionHint: 'மதிப்பீட்டைக் கணக்கிட குறைந்தபட்சம் ஒரு தொகுப்பைத் தேர்ந்தெடுக்கவும்.',
+      whatsappBtn: 'தொகுப்பு & தேதியை வாட்ஸ்அப்பில் அனுப்ப',
+      whatsappHint: 'திருமணத் தேதி, தேர்வு செய்த தொகுப்புகள் & ₹ மதிப்பீடு தமிழில் அனுப்பப்படும்',
       sessions: {
-        'muhurtham-breakfast': {
-          label: 'முகூர்த்த காலை உணவு',
-          timing: 'காலை 6:30 – 10:00',
-          tagline: 'நெய் பொங்கல், மெது வடை, மினி டிபன் & பில்டர் காபி',
+        'muhurtham-morning': {
+          label: 'காலை முகூர்த்தம்',
+          timing: 'காலை 6:00 – 11:30',
         },
         'wedding-feast-lunch': {
-          label: 'திருமண விருந்து மதியம்',
-          timing: 'மதியம் 11:30 – 3:00',
-          tagline: '24 வகை வாழை இலை கல்யாண விருந்து & இளநீர் பாயசம்',
+          label: 'திருமண & மதிய விருந்து',
+          timing: 'காலை 9:00 – மதியம் 3:00',
         },
-        'reception-dinner': {
-          label: 'வரவேற்பு இரவு உணவு',
-          timing: 'இரவு 7:00 – 10:30',
-          tagline: 'பிரமாண்ட இரவு விருந்து, லைவ் கவுண்டர்கள் & இனிப்புகள்',
+        'reception-evening': {
+          label: 'மாலை வரவேற்பு விழா',
+          timing: 'மாலை 6:00 – இரவு 10:30',
         },
       },
-      items: {
-        'banana-leaf-feast': {
+      packages: {
+        'candid-photography': {
+          title: 'கேண்டிட் புகைப்படத் தொகுப்பு',
+          description:
+            'இயல்பான சிரிப்பு, மணமக்கள் உணர்வுகள், ஊஞ்சல் தருணங்கள் மற்றும் குடும்பப் பாசத்தைப் பதிவு செய்யும் கலைநயப் புகைப்படங்கள்.',
+        },
+        'prewedding-shoot': {
+          title: 'ப்ரீ-வெட்டிங் ஷூட் தொகுப்பு',
+          description:
+            'பொன்மாலை வெளிச்சத்தில் பாரம்பரிய கோவில்/இயற்கை தளங்களில் ஆடை ஆலோசனையுடன் கூடிய சிறப்பு ஜோடி புகைப்படம் & ரீல்.',
+        },
+        'drone-coverage': {
+          title: 'ட்ரோன் வான்வழிப் பதிவு தொகுப்பு',
+          description:
+            'திருமண மண்டபம், ஊர்வலம் மற்றும் விழாக் கொண்டாட்டத்தை வானிலிருந்து பிரமாண்டமாகப் படம் பிடிக்கும் ட்ரோன் சேவை.',
+        },
+        'traditional-album': {
+          title: 'பாரம்பரிய சடங்கு & ஆல்பம் தொகுப்பு',
+          description:
+            'அனைத்து வேத சடங்குப் பதிவுகளுடன் கைகளால் வடிவமைக்கப்பட்ட பிரீமியம் லினன் திருமண ஆல்பம்.',
+        },
+        'banana-feast': {
           title: 'பாரம்பரிய வாழை இலை விருந்து',
           description:
             'பசுமையான வாழை இலையில் பித்தளைப் பாத்திர சேவை மற்றும் பில்டர் காபியுடன் 24 வகை கல்யாண விருந்து.',
         },
-        'live-jalebi-dosa': {
-          title: 'லைவ் ஜிலேபி & தோசை கவுண்டர்',
-          description:
-            'சூடான குங்குமப்பூ ஜிலேபி, மொறுமொறு நெய் ரோஸ்ட் தோசை மற்றும் தென்னிந்திய சாட் வகைகள்.',
-        },
-        'welcome-drinks': {
-          title: 'வரவேற்பு பானம் & பானகம் பார்',
-          description:
-            'குளிர்ந்த இளநீர், ரோஸ் மில்க், வெல்லப் பானகம் மற்றும் மசாலா மோர் பித்தளைக் குவளைகளில்.',
-        },
-        'sweets-desserts': {
-          title: 'சிறப்பு இனிப்புகள் & பாயசம்',
-          description:
-            'இளநீர் பாயசம், திருநெல்வேலி அல்வா, மைசூர் பாக் மற்றும் வறுத்த முந்திரி பாதாம் பர்பி.',
-        },
-        'stage-mandap-decor': {
+        'mandap-decor': {
           title: 'மேடை & பூ மண்டப அலங்காரம்',
           description:
-            'புதிய சாமந்தி & மதுரை மல்லிகை மாலைகள், பாரம்பரிய மரத் தூண்கள், குத்துவிளக்குகள் & பூ பின்னணி.',
+            'புதிய சாமந்தி & மதுரை மல்லிகை மாலைகள், மரத் தூண்கள், குத்துவிளக்குகள் & பட்டுப் பின்னணி அலங்காரம்.',
         },
-        'candid-photography': {
-          title: 'கேண்டிட் திருமணப் புகைப்படம் & வீடியோ',
+        'live-counters': {
+          title: 'லைவ் ஜிலேபி, தோசை & சாட் கவுண்டர்',
           description:
-            'முகூர்த்த சடங்குகள், குடும்பப் புகைப்படங்கள் மற்றும் சிறப்பம்ச வீடியோக்களைப் பதிவு செய்யும் இரட்டைக் குழு.',
+            'சூடான குங்குமப்பூ ஜிலேபி, மொறுமொறு நெய் ரோஸ்ட் தோசை மற்றும் வரவேற்பு சிறப்பு உணவுக் கவுண்டர்கள்.',
         },
       },
     },
     portfolio: {
       kicker: 'டிஜிட்டல் படைப்புத் தொகுப்பு',
-      title: 'சிறப்பு விருந்துகள், மண்டபங்கள் & தருணங்கள்',
+      title: 'புகைப்படம், ட்ரோன் & விருந்துகளின் தனித்துவத் தருணங்கள்',
       subtitle:
-        'பிரிவு வாரியாக எங்கள் நிஜ நிகழ்வுப் படங்களைப் பாருங்கள் — குடும்பத்தினர் எங்கிருந்தும் எளிதாகத் தேர்ந்தெடுக்க வடிவமைக்கப்பட்டது.',
+        'ஒவ்வொரு அட்டையும் தனித்துவமான நிஜ நிகழ்வுப் படத்தைக் கொண்டுள்ளது — முழு அளவில் பார்க்க படத்தைத் தட்டவும்.',
       closeModalAria: 'முன்னோட்டத்தை மூடவும்',
       guestsLabel: 'விருந்தினர்கள்',
+      coupleOnlyLabel: 'மணமக்கள் சிறப்பு',
       categories: {
         all: 'அனைத்தும்',
-        catering: 'கேட்டரிங்',
-        mandap: 'மண்டப அலங்காரம்',
-        counters: 'லைவ் கவுண்டர்கள்',
-        photography: 'போட்டோகிராபி',
+        photography: 'புகைப்படம்',
+        prewedding: 'ப்ரீ-வெட்டிங்',
+        drone: 'ட்ரோன் காட்சி',
+        catering_decor: 'விருந்து & அலங்காரம்',
       },
       items: {
-        'port-1': {
-          title: 'செட்டிநாடு முற்றம் விருந்து & மண்டபம்',
+        'port-hero': {
+          title: 'சூரிய ஒளியில் பாரம்பரிய மண்டப முகூர்த்தம்',
           location: 'சென்னை',
           description:
-            'பட்டுத் திரைச்சீலைகள், ஆரஞ்சு சாமந்தி சரங்கள் மற்றும் பாரம்பரிய பித்தளைக் குத்துவிளக்குகளுடன் கூடிய கல்யாண முற்றம்.',
+            'சாமந்தி, மல்லிகை மாலைகள் மற்றும் ரோஜா இதழ் மழையில் நடந்த மங்களகரமான திருமணத் தருணம்.',
         },
-        'port-2': {
+        'port-candid': {
+          title: 'ஊஞ்சல் சிரிப்பு & குடும்ப கேண்டிட் தருணங்கள்',
+          location: 'மதுரை',
+          description:
+            'காஞ்சிவரம் பட்டு வண்ணங்களில் இயல்பாகப் பதிவான மகிழ்ச்சி மற்றும் குடும்பப் பாசத் தருணங்கள்.',
+        },
+        'port-prewedding': {
+          title: 'பொன்மாலை பாரம்பரிய மண்டப ப்ரீ-வெட்டிங்',
+          location: 'மகாபலிபுரம்',
+          description:
+            'கல் மண்டபத் தூண்கள் மற்றும் தாமரைக் குளக்கரையில் பொன்மாலை வெளிச்சத்தில் எடுக்கப்பட்ட ஜோடிப் படங்கள்.',
+        },
+        'port-drone': {
+          title: 'பிரமாண்ட திருமண வளாகத்தின் வான்வழிப் பார்வை',
+          location: 'தஞ்சாவூர்',
+          description:
+            'மண்டபம், விருந்துக் கூடம் மற்றும் விழாக் கூட்டத்தை உயரத்திலிருந்து காட்டும் பிரமாண்ட ட்ரோன் காட்சி.',
+        },
+        'port-album': {
+          title: 'புனித ஹோம சடங்கு & பிரத்யேக ஆல்பம்',
+          location: 'திருச்சி',
+          description:
+            'பாரம்பரிய வேள்வி சடங்குகள் மற்றும் கைவினைப் பைண்டிங் கொண்ட நினைவுத் திருமண ஆல்பம்.',
+        },
+        'port-feast': {
           title: '24 வகை வாழை இலை கல்யாண விருந்து',
           location: 'தஞ்சாவூர்',
           description:
-            'பருப்பு நெய், அவியல், மாங்காய் பச்சடி, மொறுமொறு அப்பளம் மற்றும் சூடான இளநீர் பாயசத்துடன் பாரம்பரிய விருந்து.',
+            'பருப்பு நெய், அவியல், மாங்காய் பச்சடி, இளநீர் பாயசம் மற்றும் டிகிரி பில்டர் காபியுடன் பாரம்பரிய விருந்து.',
         },
-        'port-3': {
+        'port-mandap': {
+          title: 'சாமந்தி & மதுரை மல்லிகை மேடை அலங்காரம்',
+          location: 'திருச்சி',
+          description:
+            'மல்லிகைப் பூ திரை, தாமரை உருளிகள் மற்றும் கலைநய மரத் தூண்களுடன் அமைக்கப்பட்ட கல்யாண மேடை.',
+        },
+        'port-counters': {
           title: 'லைவ் குங்குமப்பூ ஜிலேபி & நெய் தோசை கவுண்டர்',
           location: 'கோவை',
           description:
-            'மாலை வரவேற்பு விழாவில் பித்தளைப் பாத்திரங்களுடன் கூடிய லைவ் ஜிலேபி மற்றும் மசாலா தோசை கவுண்டர்.',
-        },
-        'port-4': {
-          title: 'மதுரை மல்லிகை & சாமந்தி கல்யாண மண்டபம்',
-          location: 'திருச்சி',
-          description:
-            'கைகளால் கட்டப்பட்ட மல்லிகைப் பூ திரை, தாமரை மிதக்கும் பித்தளை உருளிகள் மற்றும் கலைநயத் தூண்கள்.',
-        },
-        'port-5': {
-          title: 'பொன்மாலை முகூர்த்த கேண்டிட் தருணங்கள்',
-          location: 'சென்னை',
-          description:
-            'காஞ்சிவரம் பட்டு, ஊஞ்சல் சிரிப்பு மற்றும் ரோஜா இதழ் மழையில் பதிவான மறக்க முடியாத தருணங்கள்.',
-        },
-        'port-6': {
-          title: 'காலை டிபன் & டிகிரி பில்டர் காபி விருந்து',
-          location: 'கோவை',
-          description:
-            'பித்தளை டவரா டம்ளரில் மணக்கும் டிகிரி பில்டர் காபியுடன் சூடான மெது வடை மற்றும் பொங்கல்.',
+            'வரவேற்பு விழாவில் பித்தளைப் பாத்திரங்களுடன் ஒளிர்ந்த லைவ் இனிப்பு மற்றும் தோசைக் கவுண்டர்.',
         },
       },
     },
     calendar: {
       kicker: 'தை மாத திருமண காலம் 2027',
-      title: 'திருமண தேதி இருப்பைச் சரிபார்க்கவும் (ஜன – மார்ச் 2027)',
+      title: '2027 திருமண தேதி இருப்பைச் சரிபார்க்கவும் (ஜன – மார்ச்)',
       subtitle:
-        'கிடைக்கும் அல்லது சுப முகூர்த்த தேதியைக் கிளிக் செய்து, உங்கள் மதிப்பீட்டுடன் எளிதாக இணைக்கவும்.',
+        'காலி அல்லது சுப முகூர்த்த தேதியைக் கிளிக் செய்து உங்கள் தொகுப்பு மதிப்பீட்டுடன் உடனே இணையுங்கள்.',
       weekdays: ['ஞா', 'தி', 'செ', 'பு', 'வி', 'வெ', 'ச'],
-      bookedBadge: 'புக் ஆனது',
+      bookedBadge: 'முன்பதிவு',
       legendAuspicious: 'முகூர்த்த நாள்',
       legendAvailable: 'கிடைக்கும்',
-      legendBooked: 'புக் ஆனது',
-      sideTitle: 'தேர்ந்தெடுக்கப்பட்ட தேதி விவரம்',
+      legendBooked: 'முன்பதிவு செய்யப்பட்டது',
+      sideTitle: 'தேர்ந்தெடுத்த தேதி நிலை',
       auspiciousDesc:
-        'சுப முகூர்த்த நாள் — அதிக தேவை உள்ள நாள்! சமையல் & அலங்காரக் குழு தற்போது கிடைக்கிறது.',
+        'சுப முகூர்த்த நாள் — அதிக தேவை உள்ள நாள்! புகைப்படம், ட்ரோன் & விருந்துக் குழு கிடைக்கிறது.',
       openDesc:
-        'நிகழ்வு நடத்தத் திறந்த நாள் — சமையல், மண்டப அலங்காரம் & புகைப்படக் குழு கிடைக்கிறது.',
+        'நிகழ்வு நடத்தத் திறந்த நாள் — முழுப் புகைப்படம், மண்டப அலங்காரம் & சமையல் குழு கிடைக்கிறது.',
       emptyHint:
-        'காலண்டரில் உள்ள எந்தவொரு காலி தேதியையும் கிளிக் செய்து உங்கள் பட்ஜெட் மதிப்பீட்டுடன் இணையுங்கள்.',
+        'காலண்டரில் உள்ள எந்தவொரு காலி தேதியையும் கிளிக் செய்து தொகுப்பு வடிவமைப்பானுடன் இணையுங்கள்.',
       highlightsLabel: 'முக்கிய முகூர்த்த நாட்கள்',
-      buildQuotePrefix: 'மதிப்பீடு உருவாக்க:',
+      buildQuotePrefix: 'தொகுப்பு அமைக்க:',
       yourDateFallback: 'உங்கள் தேதி',
       holdDateBtn: 'வாட்ஸ்அப்பில் தேதி முன்பதிவு',
       whatsappHoldText: (dateLabel) =>
-        `வணக்கம்! ${dateLabel || 'தை மாதம் 2027'} தேதிக்கான முன்பதிவு இருப்பைச் சரிபார்க்க விரும்புகிறேன்.`,
+        `வணக்கம் உத்சவ் ஈவென்ட்ஸ் & கேட்டரிங்! ${
+          dateLabel || 'தை மாதம் 2027'
+        } தேதிக்கான தொகுப்பு இருப்பைச் சரிபார்க்க விரும்புகிறேன்.`,
       months: {
         '2027-01': { name: 'ஜனவரி 2027', short: 'ஜன', tamilMonth: 'மார்கழி / தை' },
         '2027-02': { name: 'பிப்ரவரி 2027', short: 'பிப்', tamilMonth: 'தை / மாசி' },
@@ -534,18 +595,18 @@ export const TRANSLATIONS = {
       kicker: 'வாடிக்கையாளர் நிகழ்வு நிலைப் போர்டல்',
       title: 'திருமணப் பணிகள் & கட்டண விவரம்',
       subtitle:
-        'குடும்பத்தினர் 5 கட்டப் பணிகளின் நிலையை நேரடியாகப் பார்க்கலாம், கட்டணப் பிரிவுகளைச் சரிபார்க்கலாம், UPI QR மூலம் செலுத்தி ரசீதைப் பதிவிறக்கலாம்.',
+        '5 கட்டப் பணிகளின் நிலையைப் பார்க்கலாம், புகைப்படம் & விருந்து கட்டணப் பிரிவுகளைச் சரிபார்க்கலாம், UPI QR மூலம் செலுத்தி ரசீதைப் பதிவிறக்கலாம்.',
       bookingIdLabel: 'முன்பதிவு எண்',
       guestsLabel: 'விருந்தினர்கள்',
       stagePrefix: 'கட்டம்',
       stageOf: '/ 5',
-      previewTip: 'குறிப்பு: மேலே உள்ள எண் வட்டங்களைக் கிளிக் செய்து ஒவ்வொரு கட்டத்தின் நிலையையும் பார்க்கலாம்.',
+      previewTip: 'குறிப்பு: மேலே உள்ள எண் வட்டங்களைக் கிளிக் செய்து ஒவ்வொரு கட்டத்தையும் பார்க்கலாம்.',
       previewStageAria: 'நிலையை முன்னோட்டமிடு:',
       billingHeading: 'கட்டண விவரம் & UPI',
-      cateringRow: 'சமையல் & விருந்து சேவை',
+      photoRow: 'புகைப்படம், ட்ரோன் & ஆல்பம்',
+      cateringRow: 'சமையல் & லைவ் கவுண்டர்கள்',
       decorRow: 'மேடை & பூ மண்டப அலங்காரம்',
-      photoRow: 'புகைப்படம் & வீடியோ',
-      discountRow: 'தொகுப்பு சிறப்பு தள்ளுபடி',
+      discountRow: 'தொகுப்பு சிறப்புத் தள்ளுபடி',
       netTotalRow: 'நிகர மொத்தத் தொகை',
       advancePaidRow: 'செலுத்திய முன்பணம்',
       balanceRow: 'மீதமுள்ள தொகை',
@@ -558,7 +619,7 @@ export const TRANSLATIONS = {
       printBtn: 'சுருக்கத்தை அச்சிடு',
       downloadBtn: 'ரசீதைப் பதிவிறக்கு',
       projects: {
-        'NK-2027-0118': {
+        'UTSAV-2027-0118': {
           tabLabel: 'அனன்யா (0118)',
           coupleName: 'அனன்யா & கார்த்திக் சுந்தரம்',
           venue: 'ஸ்ரீ கபாலீஸ்வரர் பாரம்பரிய மண்டபம், சென்னை',
@@ -572,26 +633,26 @@ export const TRANSLATIONS = {
             {
               title: 'உணவு & அலங்கார இறுதி',
               date: '28 நவ 2026',
-              note: '24 வகை வாழை இலை விருந்து மற்றும் சாமந்தி-மல்லிகை மண்டபம் இறுதி செய்யப்பட்டது.',
+              note: 'கேண்டிட் + ட்ரோன் + ஆல்பம் + 24 வகை விருந்து & மல்லிகை மண்டபம் இறுதி செய்யப்பட்டது.',
             },
             {
               title: 'குழு நியமனம்',
               date: '12 டிச 2026',
-              note: 'தலைமை சமையல்காரர் நடராஜன், பூ அலங்காரத் தலைவர் & புகைப்படக் குழு நியமனம்.',
+              note: 'தலைமை கேண்டிட் புகைப்படக்காரர், ட்ரோன் பைலட், சமையல் கலைஞர் & பூ குழு நியமனம்.',
             },
             {
               title: 'நிகழ்வு நாள் ஏற்பாடு',
               date: '17 ஜன 2027',
-              note: 'மண்டபத்தில் பூ அலங்காரம், குத்துவிளக்கு & சமையல் கூடம் அமைப்பு.',
+              note: 'மண்டபத்தில் பூ அலங்காரம், ஒளி ஆய்வு & சமையல் கூடம் அமைப்பு.',
             },
             {
               title: 'இறுதி கணக்கு & கருத்து',
               date: '19 ஜன 2027',
-              note: 'இறுதி விருந்தினர் எண்ணிக்கை சரிபார்ப்பு, மீதத் தொகை & குடும்பக் கருத்து.',
+              note: 'இறுதி கணக்கு சரிபார்ப்பு, புகைப்பட முன்னோட்ட இணைப்பு & ஆல்பம் தயாரிப்பு.',
             },
           ],
         },
-        'NK-2027-0211': {
+        'UTSAV-2027-0211': {
           tabLabel: 'மீனாட்சி (0211)',
           coupleName: 'மீனாட்சி & விக்ரமாதித்யா ராவ்',
           venue: 'காவேரி முற்றம் மண்டபம், திருச்சி',
@@ -600,27 +661,27 @@ export const TRANSLATIONS = {
             {
               title: 'முன்பணம் & தேதி உறுதி',
               date: '02 நவ 2026',
-              note: 'காலை முகூர்த்தம் மற்றும் மதிய விருந்து நேரம் உறுதி செய்யப்பட்டது.',
+              note: 'காலை முகூர்த்தம் + ப்ரீ-வெட்டிங் & விருந்து நேரம் உறுதி செய்யப்பட்டது.',
             },
             {
               title: 'உணவு & அலங்கார இறுதி',
               date: '09 டிச 2026',
-              note: 'சுவை சோதனை முடிந்தது. லைவ் ஜிலேபி கவுண்டர் & செட்டிநாடு இனிப்புகள் சேர்க்கப்பட்டன.',
+              note: 'மகாபலிபுரம் ப்ரீ-வெட்டிங் ஷூட் மற்றும் உணவு சுவை சோதனை முடிந்தது.',
             },
             {
               title: 'குழு நியமனம்',
               date: '18 ஜன 2027',
-              note: 'சமையல் பொறுப்பாளர்கள் மற்றும் பூ அலங்காரக் குழுவினர் நியமனம்.',
+              note: 'புகைப்படக் குழு, சமையல் பொறுப்பாளர்கள் மற்றும் பூ அலங்காரக் குழுவினர் நியமனம்.',
             },
             {
               title: 'நிகழ்வு நாள் ஏற்பாடு',
               date: '10 பிப் 2027',
-              note: 'மண்டப ஆய்வு மற்றும் மேடை பூ அலங்காரப் பணிகள்.',
+              note: 'மண்டப ஒளி சோதனை மற்றும் மேடை பூ அலங்காரப் பணிகள்.',
             },
             {
               title: 'இறுதி கணக்கு & கருத்து',
               date: '12 பிப் 2027',
-              note: 'நிகழ்வு நிறைவு கணக்கு மற்றும் டிஜிட்டல் புகைப்படத் தொகுப்பு ஒப்படைப்பு.',
+              note: 'நிகழ்வு நிறைவு கணக்கு மற்றும் டிஜிட்டல் கேலரி + ஆல்பம் ஒப்படைப்பு.',
             },
           ],
         },
@@ -645,17 +706,17 @@ export const TRANSLATIONS = {
       whatsappCta: 'வாட்ஸ்அப்பில் பேச',
     },
     whatsapp: {
-      greeting: 'வணக்கம் NK ஈவென்ட்ஸ் & கேட்டரிங்!',
-      intro: 'எங்கள் திருமண நிகழ்விற்கு தனிப்பயன் மதிப்பீடு தேவை:',
-      preferredDate: 'விரும்பிய தேதி',
+      greeting: 'வணக்கம் உத்சவ் ஈவென்ட்ஸ் & கேட்டரிங்!',
+      intro: 'எங்கள் திருமண நிகழ்விற்குத் தனிப்பயன் தொகுப்பு மதிப்பீடு தேவை:',
+      marriageDate: 'திருமண / நிகழ்வு தேதி',
       flexibleDate: 'நெகிழ்வான தேதி (தை காலம் 2027)',
       session: 'வேளை',
-      guestCount: 'விருந்தினர்கள்',
+      guestCount: 'விருந்தினர் எண்ணிக்கை',
       guestsUnit: 'நபர்கள்',
-      selectedServices: 'தேர்ந்தெடுத்த சேவைகள்',
-      customInquiry: 'தனிப்பயன் தொகுப்பு விசாரணை',
-      estimatedBudget: 'மதிப்பிடப்பட்ட பட்ஜெட்',
-      closing: 'தயவுசெய்து தேதி இருப்பு மற்றும் விரிவான உணவுப் பட்டியலைப் பகிரவும்.',
+      selectedPackages: 'தேர்ந்தெடுத்த திருமணத் தொகுப்புகள்',
+      customInquiry: 'தனிப்பயன் திருமணத் தொகுப்பு விசாரணை',
+      estimatedTotal: 'மதிப்பிடப்பட்ட மொத்தம்',
+      closing: 'தயவுசெய்து தேதி இருப்பை உறுதிசெய்து விரிவான திட்டத்தைப் பகிரவும்.',
     },
   },
 };

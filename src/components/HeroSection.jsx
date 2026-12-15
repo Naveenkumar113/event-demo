@@ -1,6 +1,6 @@
 import React from 'react';
-import { CalendarDays, Calculator, Sparkles, Award, UtensilsCrossed } from 'lucide-react';
-import { MEDIA_ASSETS } from '../data/eventData';
+import { CalendarDays, Camera, Sparkles, Award } from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/packagesData';
 import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -28,11 +28,11 @@ export default function HeroSection() {
 
             <div className="d-flex flex-wrap gap-2 gap-sm-3 mb-4">
               <a
-                href="#estimator"
+                href="#packages"
                 className="btn btn-terracotta d-inline-flex align-items-center gap-2"
               >
-                <Calculator size={18} />
-                <span>{t.hero.ctaEstimator}</span>
+                <Camera size={18} />
+                <span>{t.hero.ctaPackages}</span>
               </a>
               <a
                 href="#availability"
@@ -57,10 +57,10 @@ export default function HeroSection() {
               <div className="col-4">
                 <div className="p-2 p-sm-3 rounded-3 bg-white border" style={{ borderColor: 'var(--border-warm)' }}>
                   <div className="fw-bold fs-5 font-display" style={{ color: 'var(--antique-brass)' }}>
-                    {t.hero.statCoursesNum}
+                    {t.hero.statPackagesNum}
                   </div>
                   <div className="small" style={{ color: 'var(--sandalwood-muted)', fontSize: '0.78rem' }}>
-                    {t.hero.statCoursesLabel}
+                    {t.hero.statPackagesLabel}
                   </div>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function HeroSection() {
                   src={MEDIA_ASSETS.hero}
                   alt={t.hero.imageAlt}
                   className="hero-main-img"
-                  onError={(e) => handleImageError(e, 'hero-feast-decor.jpg')}
+                  onError={(e) => handleImageError(e, 'hero-wedding-moment.jpg')}
                 />
               </div>
 
@@ -100,7 +100,7 @@ export default function HeroSection() {
                       color: 'var(--antique-brass)',
                     }}
                   >
-                    <UtensilsCrossed size={17} />
+                    <Camera size={17} />
                   </div>
                   <div>
                     <div className="fw-bold small" style={{ color: 'var(--espresso)' }}>

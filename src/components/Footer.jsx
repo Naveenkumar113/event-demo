@@ -1,10 +1,10 @@
 import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { BRAND_INFO } from '../data/eventData';
+import { BRAND_INFO } from '../data/packagesData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <footer className="utsav-footer py-5 no-print">
@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="col-lg-5">
             <div className="d-flex align-items-center gap-2 mb-2">
               <span className="brand-emblem" aria-hidden="true">
-                NK
+                {lang === 'ta' ? 'உ' : 'U'}
               </span>
               <div>
                 <div className="brand-title">{t.brand.name}</div>

@@ -10,9 +10,9 @@ const SRC_ASSETS_DIR = path.join(ROOT_DIR, 'src', 'assets');
 
 const ASSETS = [
   {
-    filename: 'hero-feast-decor.jpg',
+    filename: 'hero-wedding-moment.jpg',
     width: 1280,
-    height: 800,
+    height: 720,
     palette: {
       bgTop: [250, 246, 240],
       bgBottom: [242, 224, 194],
@@ -21,10 +21,66 @@ const ASSETS = [
       brass: [184, 134, 11],
       leaf: [72, 118, 78],
     },
-    motif: 'mandap-banquet',
+    motif: 'ceremony-hero',
   },
   {
-    filename: 'banana-leaf-feast.jpg',
+    filename: 'pkg-candid-photo.jpg',
+    width: 1200,
+    height: 900,
+    palette: {
+      bgTop: [251, 243, 232],
+      bgBottom: [235, 207, 179],
+      primary: [194, 89, 63],
+      accent: [229, 169, 59],
+      brass: [184, 134, 11],
+      leaf: [148, 92, 64],
+    },
+    motif: 'candid-frames',
+  },
+  {
+    filename: 'pkg-prewedding-shoot.jpg',
+    width: 1200,
+    height: 900,
+    palette: {
+      bgTop: [253, 245, 229],
+      bgBottom: [236, 200, 152],
+      primary: [194, 89, 63],
+      accent: [229, 169, 59],
+      brass: [184, 134, 11],
+      leaf: [88, 125, 84],
+    },
+    motif: 'prewedding-arch',
+  },
+  {
+    filename: 'pkg-drone-coverage.jpg',
+    width: 1200,
+    height: 900,
+    palette: {
+      bgTop: [249, 242, 228],
+      bgBottom: [230, 210, 176],
+      primary: [184, 134, 11],
+      accent: [229, 169, 59],
+      brass: [194, 89, 63],
+      leaf: [76, 116, 78],
+    },
+    motif: 'drone-courtyard',
+  },
+  {
+    filename: 'pkg-traditional-album.jpg',
+    width: 1200,
+    height: 900,
+    palette: {
+      bgTop: [250, 244, 235],
+      bgBottom: [234, 213, 185],
+      primary: [184, 134, 11],
+      accent: [194, 89, 63],
+      brass: [229, 169, 59],
+      leaf: [120, 84, 54],
+    },
+    motif: 'heirloom-album',
+  },
+  {
+    filename: 'pkg-banana-feast.jpg',
     width: 1200,
     height: 900,
     palette: {
@@ -38,21 +94,7 @@ const ASSETS = [
     motif: 'banana-leaf',
   },
   {
-    filename: 'live-counters.jpg',
-    width: 1200,
-    height: 900,
-    palette: {
-      bgTop: [252, 244, 228],
-      bgBottom: [236, 196, 146],
-      primary: [229, 145, 38],
-      accent: [194, 89, 63],
-      brass: [184, 134, 11],
-      leaf: [128, 78, 46],
-    },
-    motif: 'live-counter',
-  },
-  {
-    filename: 'mandap-decor.jpg',
+    filename: 'pkg-mandap-decor.jpg',
     width: 1200,
     height: 900,
     palette: {
@@ -66,18 +108,18 @@ const ASSETS = [
     motif: 'mandap-arch',
   },
   {
-    filename: 'wedding-photography.jpg',
+    filename: 'pkg-live-counters.jpg',
     width: 1200,
     height: 900,
     palette: {
-      bgTop: [251, 243, 232],
-      bgBottom: [235, 207, 179],
-      primary: [194, 89, 63],
-      accent: [229, 169, 59],
+      bgTop: [252, 244, 228],
+      bgBottom: [236, 196, 146],
+      primary: [229, 145, 38],
+      accent: [194, 89, 63],
       brass: [184, 134, 11],
-      leaf: [148, 92, 64],
+      leaf: [128, 78, 46],
     },
-    motif: 'candid-frames',
+    motif: 'live-counter',
   },
 ];
 
@@ -348,22 +390,20 @@ function encodeJpeg(rgbBuffer, width, height, quality = 85) {
     return nextDC;
   };
 
-  // Write JPEG headers
-  writeWord(0xffd8); // SOI
-  // APP0
+  writeWord(0xffd8);
   writeWord(0xffe0);
   writeWord(16);
   writeByte(0x4a); writeByte(0x46); writeByte(0x49); writeByte(0x46); writeByte(0x00);
   writeByte(1); writeByte(1); writeByte(0);
   writeWord(1); writeWord(1); writeByte(0); writeByte(0);
-  // DQT
+
   writeWord(0xffdb);
   writeWord(132);
   writeByte(0);
   for (let i = 0; i < 64; i++) writeByte(YTable[i]);
   writeByte(1);
   for (let i = 0; i < 64; i++) writeByte(UVTable[i]);
-  // SOF0
+
   writeWord(0xffc0);
   writeWord(17);
   writeByte(8);
@@ -373,7 +413,7 @@ function encodeJpeg(rgbBuffer, width, height, quality = 85) {
   writeByte(1); writeByte(0x11); writeByte(0);
   writeByte(2); writeByte(0x11); writeByte(1);
   writeByte(3); writeByte(0x11); writeByte(1);
-  // DHT
+
   const writeDht = (cls, id, nr, vals) => {
     writeByte(cls | id);
     for (let i = 1; i <= 16; i++) writeByte(nr[i]);
@@ -390,7 +430,7 @@ function encodeJpeg(rgbBuffer, width, height, quality = 85) {
   writeDht(0x10, 0, stdAcLumNrcodes, stdAcLumValues);
   writeDht(0x00, 1, stdDcChromNrcodes, stdDcChromValues);
   writeDht(0x10, 1, stdAcChromNrcodes, stdAcChromValues);
-  // SOS
+
   writeWord(0xffda);
   writeWord(12);
   writeByte(3);
@@ -430,11 +470,10 @@ function encodeJpeg(rgbBuffer, width, height, quality = 85) {
   }
 
   if (bytepos >= 0) writeBits([(1 << (bytepos + 1)) - 1, bytepos + 1]);
-  writeWord(0xffd9); // EOI
+  writeWord(0xffd9);
   return Buffer.from(byteout);
 }
 
-// Render rich South Indian heritage visual plates into an RGB buffer
 function renderArtworkPlate({ width, height, palette, motif }) {
   const buf = new Uint8Array(width * height * 3);
   const { bgTop, bgBottom, primary, accent, brass, leaf } = palette;
@@ -487,9 +526,20 @@ function renderArtworkPlate({ width, height, palette, motif }) {
     }
   };
 
-  // 1. Warm radial silk gradient background
+  const drawRect = (x0, y0, w, h, color, alpha = 1) => {
+    const startX = Math.max(0, Math.floor(x0));
+    const endX = Math.min(width - 1, Math.ceil(x0 + w));
+    const startY = Math.max(0, Math.floor(y0));
+    const endY = Math.min(height - 1, Math.ceil(y0 + h));
+    for (let y = startY; y <= endY; y++) {
+      for (let x = startX; x <= endX; x++) {
+        blendPixel(x, y, color, alpha);
+      }
+    }
+  };
+
   const cx = width * 0.5;
-  const cy = height * 0.45;
+  const cy = height * 0.46;
   for (let y = 0; y < height; y++) {
     const ty = y / height;
     const rowBase = mix(bgTop, bgBottom, ty);
@@ -503,28 +553,20 @@ function renderArtworkPlate({ width, height, palette, motif }) {
     }
   }
 
-  // 2. Decorative temple-arch frame & kolam medallions
-  drawRing(cx, height * 0.52, height * 0.44, 3, brass, 0.25);
-  drawRing(cx, height * 0.52, height * 0.38, 1.5, primary, 0.22);
-
-  // Scalloped marigold garland arcs at top
+  // Marigold garland header motif
   const garlandCount = 13;
   for (let i = 0; i <= garlandCount; i++) {
     const t = i / garlandCount;
     const gx = width * (0.08 + 0.84 * t);
-    const gy = height * 0.1 + Math.sin(t * Math.PI) * height * 0.09;
-    drawCircle(gx, gy, 18, accent, 0.88);
-    drawCircle(gx, gy + 24, 12, [255, 252, 246], 0.82);
-    if (i % 2 === 0) {
-      drawCircle(gx, gy + 48, 15, primary, 0.78);
-    }
+    const gy = height * 0.1 + Math.sin(t * Math.PI) * height * 0.08;
+    drawCircle(gx, gy, 16, accent, 0.85);
+    drawCircle(gx, gy + 22, 11, [255, 252, 246], 0.8);
   }
 
-  // Motif-specific centerpiece composition
   if (motif === 'banana-leaf') {
     for (let y = Math.floor(height * 0.28); y < Math.floor(height * 0.78); y++) {
       for (let x = Math.floor(width * 0.15); x < Math.floor(width * 0.85); x++) {
-        const nx = (x - width * 0.5) / (width * 0.34);
+        const nx = (x - cx) / (width * 0.34);
         const ny = (y - height * 0.53) / (height * 0.22);
         if (nx * nx + ny * ny <= 1) {
           const shade = 1 - Math.abs(ny) * 0.2;
@@ -533,67 +575,64 @@ function renderArtworkPlate({ width, height, palette, motif }) {
       }
     }
     const dishes = [
-      [0.34, 0.45, 36, [252, 248, 240]],
-      [0.45, 0.43, 30, accent],
-      [0.56, 0.43, 30, [215, 118, 62]],
-      [0.67, 0.45, 28, brass],
-      [0.50, 0.58, 56, [255, 253, 248]],
-      [0.35, 0.60, 26, [235, 186, 82]],
-      [0.65, 0.60, 24, leaf],
+      [0.34, 0.45, 34, [252, 248, 240]],
+      [0.45, 0.43, 28, accent],
+      [0.56, 0.43, 28, [215, 118, 62]],
+      [0.67, 0.45, 26, brass],
+      [0.50, 0.58, 52, [255, 253, 248]],
     ];
     for (const [dx, dy, r, col] of dishes) {
-      drawCircle(width * dx, height * dy, r + 5, brass, 0.85);
+      drawCircle(width * dx, height * dy, r + 4, brass, 0.85);
       drawCircle(width * dx, height * dy, r, col, 0.96);
     }
-  } else if (motif === 'mandap-banquet' || motif === 'mandap-arch') {
-    // Heritage wooden/brass pillars
-    for (const px of [width * 0.22, width * 0.78]) {
-      for (let y = Math.floor(height * 0.18); y < Math.floor(height * 0.86); y++) {
-        for (let x = Math.floor(px - 22); x < Math.floor(px + 22); x++) {
-          blendPixel(x, y, brass, 0.78);
-        }
-      }
-    }
-    // Lotus / floral mandap centerpiece
-    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 6) {
-      drawCircle(cx + Math.cos(angle) * 90, height * 0.52 + Math.sin(angle) * 90, 36, accent, 0.55);
-      drawCircle(cx + Math.cos(angle + 0.26) * 58, height * 0.52 + Math.sin(angle + 0.26) * 58, 24, primary, 0.65);
-    }
-    drawCircle(cx, height * 0.52, 42, [255, 250, 242], 0.9);
-    drawRing(cx, height * 0.52, 130, 5, brass, 0.75);
-    // Brass kuthuvilakku lamps
-    for (const lx of [width * 0.34, width * 0.66]) {
-      drawCircle(lx, height * 0.74, 24, brass, 0.9);
-      drawCircle(lx, height * 0.68, 12, [255, 214, 92], 0.95);
-    }
+  } else if (motif === 'drone-courtyard') {
+    // Sweeping aerial courtyard concentric mandala & pavilions
+    drawRing(cx, height * 0.54, height * 0.34, 10, brass, 0.55);
+    drawRing(cx, height * 0.54, height * 0.23, 6, primary, 0.65);
+    drawCircle(cx, height * 0.54, 48, accent, 0.75);
+    drawRect(width * 0.14, height * 0.32, width * 0.14, height * 0.44, brass, 0.42);
+    drawRect(width * 0.72, height * 0.32, width * 0.14, height * 0.44, brass, 0.42);
+  } else if (motif === 'heirloom-album') {
+    // Open two-page heirloom photo album spread
+    drawRect(width * 0.18, height * 0.3, width * 0.64, height * 0.48, brass, 0.88);
+    drawRect(width * 0.2, height * 0.32, width * 0.29, height * 0.44, [255, 252, 246], 0.96);
+    drawRect(width * 0.51, height * 0.32, width * 0.29, height * 0.44, [255, 252, 246], 0.96);
+    drawCircle(width * 0.345, height * 0.52, 54, primary, 0.45);
+    drawCircle(width * 0.655, height * 0.52, 54, accent, 0.5);
+  } else if (motif === 'prewedding-arch') {
+    drawRing(cx, height * 0.56, height * 0.3, 8, brass, 0.6);
+    drawCircle(width * 0.5, height * 0.42, 68, accent, 0.48);
+    drawCircle(width * 0.44, height * 0.58, 42, primary, 0.68);
+    drawCircle(width * 0.56, height * 0.58, 42, brass, 0.68);
   } else if (motif === 'live-counter') {
-    // Festive jalebi spirals & brass vessels
     for (let i = 0; i < 5; i++) {
       const lx = width * (0.24 + i * 0.13);
       const ly = height * (i % 2 === 0 ? 0.48 : 0.56);
-      drawCircle(lx, ly, 48, brass, 0.85);
-      drawRing(lx, ly, 28, 6, primary, 0.95);
-      drawRing(lx, ly, 16, 5, accent, 0.95);
-      drawCircle(lx, ly, 6, primary, 0.95);
+      drawCircle(lx, ly, 46, brass, 0.85);
+      drawRing(lx, ly, 26, 6, primary, 0.95);
+      drawRing(lx, ly, 14, 5, accent, 0.95);
     }
-  } else {
-    // Candid wedding photography framed moments
+  } else if (motif === 'candid-frames') {
     const frames = [
-      [0.34, 0.5, 165, 210, primary],
-      [0.52, 0.48, 185, 235, accent],
-      [0.68, 0.53, 155, 195, brass],
+      [0.34, 0.52, 165, 210, primary],
+      [0.52, 0.49, 185, 235, accent],
+      [0.68, 0.54, 155, 195, brass],
     ];
     for (const [fx, fy, fw, fh, col] of frames) {
-      const x0 = Math.floor(width * fx - fw / 2);
-      const y0 = Math.floor(height * fy - fh / 2);
-      for (let y = y0; y < y0 + fh; y++) {
-        for (let x = x0; x < x0 + fw; x++) {
-          const isBorder = x < x0 + 10 || x > x0 + fw - 11 || y < y0 + 10 || y > y0 + fh - 11;
-          blendPixel(x, y, isBorder ? [255, 252, 246] : col, isBorder ? 0.96 : 0.32);
-        }
-      }
-      drawCircle(width * fx, height * fy - 15, 28, [255, 248, 236], 0.82);
+      drawRect(width * fx - fw / 2, height * fy - fh / 2, fw, fh, [255, 252, 246], 0.96);
+      drawRect(width * fx - fw / 2 + 12, height * fy - fh / 2 + 12, fw - 24, fh - 24, col, 0.38);
+      drawCircle(width * fx, height * fy - 10, 26, [255, 248, 236], 0.84);
     }
+  } else {
+    // ceremony-hero / mandap-arch
+    drawRect(width * 0.2, height * 0.2, 34, height * 0.66, brass, 0.78);
+    drawRect(width * 0.77, height * 0.2, 34, height * 0.66, brass, 0.78);
+    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 6) {
+      drawCircle(cx + Math.cos(angle) * 88, height * 0.52 + Math.sin(angle) * 88, 34, accent, 0.55);
+      drawCircle(cx + Math.cos(angle + 0.26) * 56, height * 0.52 + Math.sin(angle + 0.26) * 56, 22, primary, 0.65);
+    }
+    drawCircle(cx, height * 0.52, 42, [255, 250, 242], 0.92);
+    drawRing(cx, height * 0.52, 130, 5, brass, 0.75);
   }
 
   return encodeJpeg(buf, width, height, 88);
@@ -628,7 +667,6 @@ function run() {
       console.log(`[setup:assets] Verified existing ${asset.filename} in public/assets/`);
     }
 
-    // Mirror into src/assets/ for Vite module imports if needed
     const srcExists = fs.existsSync(srcPath);
     if (!srcExists || force || fs.statSync(srcPath).size !== fs.statSync(publicPath).size) {
       fs.copyFileSync(publicPath, srcPath);
@@ -637,7 +675,7 @@ function run() {
   }
 
   console.log(
-    `[setup:assets] Done. ${ASSETS.length} assets ready (${generatedCount} generated, ${mirroredCount} mirrored to src/assets/).`
+    `[setup:assets] Done. ${ASSETS.length} unique assets ready (${generatedCount} generated, ${mirroredCount} mirrored to src/assets/).`
   );
 }
 
