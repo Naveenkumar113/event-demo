@@ -4,7 +4,7 @@ import { BRAND_INFO } from '../data/packagesData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <footer className="utsav-footer py-5 no-print">
@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="col-lg-5">
             <div className="d-flex align-items-center gap-2 mb-2">
               <span className="brand-emblem" aria-hidden="true">
-                {lang === 'ta' ? 'உ' : 'U'}
+                NK
               </span>
               <div>
                 <div className="brand-title">{t.brand.name}</div>

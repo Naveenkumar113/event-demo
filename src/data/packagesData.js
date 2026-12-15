@@ -1,10 +1,10 @@
 export const BRAND_INFO = {
-  name: 'UTSAV EVENTS & CATERING',
+  name: 'NK EVENTS & CATERING',
   studio: 'Naveen Designs',
   whatsappNumber: '919344896035',
   displayPhone: '+91 93448 96035',
-  email: 'celebrations@utsavevents.in',
-  upiId: 'naveendesigns.utsav@okicici',
+  email: 'celebrations@nkevents.in',
+  upiId: 'naveendesigns.nk@okicici',
   serviceCities: ['Chennai', 'Trichy', 'Thanjavur', 'Coimbatore'],
 };
 
@@ -201,7 +201,7 @@ export const THAI_SEASON_MONTHS = [
 
 export const CLIENT_PROJECTS = [
   {
-    bookingId: 'UTSAV-2027-0118',
+    bookingId: 'NK-2027-0118',
     guestCount: 650,
     currentStageIndex: 2,
     billing: {
@@ -213,7 +213,7 @@ export const CLIENT_PROJECTS = [
     },
   },
   {
-    bookingId: 'UTSAV-2027-0211',
+    bookingId: 'NK-2027-0211',
     guestCount: 500,
     currentStageIndex: 1,
     billing: {

@@ -1,7 +1,7 @@
 export const TRANSLATIONS = {
   en: {
     brand: {
-      name: 'UTSAV EVENTS & CATERING',
+      name: 'NK EVENTS & CATERING',
       studioBadge: 'by Naveen Designs',
       credit: 'Crafted by Naveen Designs',
       copyright: 'All rights reserved.',
@@ -221,7 +221,7 @@ export const TRANSLATIONS = {
       yourDateFallback: 'Your Date',
       holdDateBtn: 'Hold Date via WhatsApp',
       whatsappHoldText: (dateLabel) =>
-        `Namaskaram UTSAV EVENTS & CATERING! Checking package availability for ${
+        `Namaskaram NK EVENTS & CATERING! Checking package availability for ${
           dateLabel || 'Thai Season 2027'
         }.`,
       months: {
@@ -258,7 +258,7 @@ export const TRANSLATIONS = {
       printBtn: 'Print Summary',
       downloadBtn: 'Download Receipt',
       projects: {
-        'UTSAV-2027-0118': {
+        'NK-2027-0118': {
           tabLabel: 'Ananya (0118)',
           coupleName: 'Ananya & Karthik Sundaram',
           venue: 'Sri Kapaleeshwarar Heritage Mandapam, Chennai',
@@ -291,7 +291,7 @@ export const TRANSLATIONS = {
             },
           ],
         },
-        'UTSAV-2027-0211': {
+        'NK-2027-0211': {
           tabLabel: 'Meenakshi (0211)',
           coupleName: 'Meenakshi & Vikramaditya Rao',
           venue: 'Kaveri Courtyard Pavilion, Trichy',
@@ -345,7 +345,7 @@ export const TRANSLATIONS = {
       whatsappCta: 'Chat on WhatsApp',
     },
     whatsapp: {
-      greeting: 'Namaskaram UTSAV EVENTS & CATERING!',
+      greeting: 'Namaskaram NK EVENTS & CATERING!',
       intro: 'I would like a personalized wedding package quote:',
       marriageDate: 'Marriage / Event Date',
       flexibleDate: 'Flexible (Thai Season 2027)',
@@ -361,7 +361,7 @@ export const TRANSLATIONS = {
 
   ta: {
     brand: {
-      name: 'உத்சவ் ஈவென்ட்ஸ் & கேட்டரிங்',
+      name: 'NK ஈவென்ட்ஸ் & கேட்டரிங்',
       studioBadge: 'நவீன் டிசைன்ஸ் வழங்கும்',
       credit: 'நவீன் டிசைன்ஸ் (Naveen Designs) உருவாக்கம்',
       copyright: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
@@ -582,7 +582,7 @@ export const TRANSLATIONS = {
       yourDateFallback: 'உங்கள் தேதி',
       holdDateBtn: 'வாட்ஸ்அப்பில் தேதி முன்பதிவு',
       whatsappHoldText: (dateLabel) =>
-        `வணக்கம் உத்சவ் ஈவென்ட்ஸ் & கேட்டரிங்! ${
+        `வணக்கம் NK ஈவென்ட்ஸ் & கேட்டரிங்! ${
           dateLabel || 'தை மாதம் 2027'
         } தேதிக்கான தொகுப்பு இருப்பைச் சரிபார்க்க விரும்புகிறேன்.`,
       months: {
@@ -619,7 +619,7 @@ export const TRANSLATIONS = {
       printBtn: 'சுருக்கத்தை அச்சிடு',
       downloadBtn: 'ரசீதைப் பதிவிறக்கு',
       projects: {
-        'UTSAV-2027-0118': {
+        'NK-2027-0118': {
           tabLabel: 'அனன்யா (0118)',
           coupleName: 'அனன்யா & கார்த்திக் சுந்தரம்',
           venue: 'ஸ்ரீ கபாலீஸ்வரர் பாரம்பரிய மண்டபம், சென்னை',
@@ -652,7 +652,7 @@ export const TRANSLATIONS = {
             },
           ],
         },
-        'UTSAV-2027-0211': {
+        'NK-2027-0211': {
           tabLabel: 'மீனாட்சி (0211)',
           coupleName: 'மீனாட்சி & விக்ரமாதித்யா ராவ்',
           venue: 'காவேரி முற்றம் மண்டபம், திருச்சி',
@@ -706,7 +706,7 @@ export const TRANSLATIONS = {
       whatsappCta: 'வாட்ஸ்அப்பில் பேச',
     },
     whatsapp: {
-      greeting: 'வணக்கம் உத்சவ் ஈவென்ட்ஸ் & கேட்டரிங்!',
+      greeting: 'வணக்கம் NK ஈவென்ட்ஸ் & கேட்டரிங்!',
       intro: 'எங்கள் திருமண நிகழ்விற்குத் தனிப்பயன் தொகுப்பு மதிப்பீடு தேவை:',
       marriageDate: 'திருமண / நிகழ்வு தேதி',
       flexibleDate: 'நெகிழ்வான தேதி (தை காலம் 2027)',

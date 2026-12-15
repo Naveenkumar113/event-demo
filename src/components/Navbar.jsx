@@ -20,7 +20,7 @@ export default function Navbar() {
         <div className="d-flex align-items-center justify-content-between gap-2">
           <a href="#top" className="brand-mark min-w-0">
             <span className="brand-emblem" aria-hidden="true">
-              {lang === 'ta' ? 'உ' : 'U'}
+              NK
             </span>
             <div className="min-w-0">
               <div className="brand-title text-truncate">{t.brand.name}</div>
