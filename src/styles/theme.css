@@ -365,7 +365,7 @@ html[lang='ta'] .section-title {
 
 .hero-main-img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
@@ -457,7 +457,7 @@ html[lang='ta'] .section-title {
 
 .estimator-thumb {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
@@ -666,6 +666,66 @@ html[lang='ta'] .section-title {
   background-color: #f0e6d6;
   border-top: 1px solid var(--border-warm);
   color: var(--espresso);
+}
+
+/* SmartImage Blur-Up & Ivory Shimmer Placeholder */
+.smart-image-shell {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--ivory-warm);
+}
+
+.smart-image-blur {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.smart-image-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 246, 240, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(250, 246, 240, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: utsavShimmer 1.35s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes utsavShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.smart-image-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+
+.smart-image-media.is-loaded {
+  opacity: 1;
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 780px;
 }
 
 /* Print Support for Client Tracker Summary */

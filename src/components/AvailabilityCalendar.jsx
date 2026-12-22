@@ -37,7 +37,7 @@ export default function AvailabilityCalendar({ selectedIsoDate, onSelectIsoDate 
   const daysArray = Array.from({ length: currentMonth.daysInMonth }, (_, i) => i + 1);
 
   return (
-    <section id="availability" className="section-padding">
+    <section id="availability" className="section-padding below-fold-section">
       <div className="container">
         <RevealBlock className="mb-4">
           <span className="section-kicker mb-2">

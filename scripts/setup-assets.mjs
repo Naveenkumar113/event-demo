@@ -582,8 +582,8 @@ function run() {
       console.log(`[setup:assets] Verified existing ${asset.filename} in public/assets/`);
     }
 
-    const srcExists = fs.existsSync(srcPath);
-    if (!srcExists || force || fs.statSync(srcPath).size !== fs.statSync(publicPath).size) {
+    const srcExists = fs.existsSync(srcPath) && fs.statSync(srcPath).size > 2048;
+    if (!srcExists || force) {
       fs.copyFileSync(publicPath, srcPath);
       mirroredCount++;
     }

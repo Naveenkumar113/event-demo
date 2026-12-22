@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Camera, MapPin, Users, X, Maximize2 } from 'lucide-react';
 import { PORTFOLIO_ITEMS } from '../data/cateringData';
-import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
+import SmartImage from './SmartImage';
 
 const CATEGORY_KEYS = ['all', 'veg', 'nonveg', 'buffet', 'photography', 'decor'];
 
@@ -27,7 +27,7 @@ export default function PortfolioGallery() {
   }, [modalItem]);
 
   return (
-    <section id="portfolio" className="section-padding warm-surface">
+    <section id="portfolio" className="section-padding warm-surface below-fold-section">
       <div className="container">
         <RevealBlock className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
           <div>
@@ -78,11 +78,11 @@ export default function PortfolioGallery() {
                     }}
                   >
                     <div className="position-relative overflow-hidden">
-                      <img
-                        src={item.image}
+                      <SmartImage
+                        assetKey={item.assetKey}
                         alt={itemText.title}
                         className="portfolio-img"
-                        onError={(e) => handleImageError(e, item.image)}
+                        sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 380px"
                       />
                       <span
                         className="position-absolute top-0 start-0 m-2 badge rounded-pill px-3 py-1"
@@ -151,12 +151,14 @@ export default function PortfolioGallery() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="position-relative">
-              <img
-                src={modalItem.image}
+              <SmartImage
+                assetKey={modalItem.assetKey}
                 alt={t.portfolio.items[modalItem.id].title}
-                className="w-100"
-                style={{ maxHeight: '62vh', objectFit: 'cover', display: 'block' }}
-                onError={(e) => handleImageError(e, modalItem.image)}
+                sizes="(max-width: 767px) 100vw, 760px"
+                wrapperStyle={{ maxHeight: '62vh' }}
+                style={{ maxHeight: '62vh' }}
+                priority
+                modal
               />
               <button
                 type="button"

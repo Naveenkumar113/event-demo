@@ -165,7 +165,7 @@ export default function ClientTracker() {
   };
 
   return (
-    <section id="tracker" className="section-padding warm-surface">
+    <section id="tracker" className="section-padding warm-surface below-fold-section">
       <div className="container">
         <RevealBlock className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
           <div>

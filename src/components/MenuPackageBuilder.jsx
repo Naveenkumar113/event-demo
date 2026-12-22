@@ -16,7 +16,6 @@ import {
   Camera,
 } from 'lucide-react';
 import {
-  MEDIA_ASSETS,
   MENU_DISHES,
   READY_PACKAGES,
   QUICK_THAI_DATES,
@@ -24,9 +23,9 @@ import {
   THAI_SEASON_MONTHS,
 } from '../data/cateringData';
 import { formatINR, formatDisplayDate, buildWhatsAppQuoteUrl } from '../utils/formatters';
-import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
 import RevealBlock from './RevealBlock';
+import SmartImage from './SmartImage';
 
 const TAB_KEYS = ['veg', 'nonveg', 'buffet', 'custom'];
 
@@ -249,11 +248,11 @@ export default function MenuPackageBuilder({ selectedIsoDate, onChangeIsoDate })
             }}
           >
             <div className="position-relative">
-              <img
-                src={pkg.image}
+              <SmartImage
+                assetKey={pkg.assetKey}
                 alt={pkgText.title}
                 className="estimator-thumb"
-                onError={(e) => handleImageError(e, pkg.image)}
+                sizes="(max-width: 767px) 100vw, 320px"
               />
               <span
                 className="position-absolute top-0 end-0 m-2 badge rounded-pill px-2 py-1"
@@ -333,7 +332,7 @@ export default function MenuPackageBuilder({ selectedIsoDate, onChangeIsoDate })
   };
 
   return (
-    <section id="menu-packages" className="section-padding">
+    <section id="menu-packages" className="section-padding below-fold-section">
       <div className="container">
         <RevealBlock className="mb-4 pb-2">
           <span className="section-kicker mb-2">
@@ -491,12 +490,11 @@ export default function MenuPackageBuilder({ selectedIsoDate, onChangeIsoDate })
                   style={{ backgroundColor: 'var(--ivory-cream)', border: '1px solid var(--border-warm)' }}
                 >
                   <div className="col-sm-4">
-                    <img
-                      src={MEDIA_ASSETS.drinks}
+                    <SmartImage
+                      assetKey="drinks"
                       alt={t.menuBuilder.vegBannerTitle}
-                      className="w-100 rounded-3"
-                      style={{ aspectRatio: '4/3', objectFit: 'cover' }}
-                      onError={(e) => handleImageError(e, 'tamilnadu-drinks.jpg')}
+                      wrapperClassName="rounded-3"
+                      sizes="(max-width: 575px) 100vw, 240px"
                     />
                   </div>
                   <div className="col-sm-8">
@@ -529,12 +527,11 @@ export default function MenuPackageBuilder({ selectedIsoDate, onChangeIsoDate })
                   style={{ backgroundColor: 'var(--ivory-cream)', border: '1px solid var(--border-warm)' }}
                 >
                   <div className="col-sm-4">
-                    <img
-                      src={MEDIA_ASSETS.liveCounter}
+                    <SmartImage
+                      assetKey="liveCounter"
                       alt={t.menuBuilder.buffetBannerTitle}
-                      className="w-100 rounded-3"
-                      style={{ aspectRatio: '4/3', objectFit: 'cover' }}
-                      onError={(e) => handleImageError(e, 'live-counter.jpg')}
+                      wrapperClassName="rounded-3"
+                      sizes="(max-width: 575px) 100vw, 240px"
                     />
                   </div>
                   <div className="col-sm-8">
@@ -726,11 +723,11 @@ export default function MenuPackageBuilder({ selectedIsoDate, onChangeIsoDate })
                           }}
                         >
                           <div className="position-relative">
-                            <img
-                              src={pkg.image}
+                            <SmartImage
+                              assetKey={pkg.assetKey}
                               alt={pkgText.title}
                               className="estimator-thumb"
-                              onError={(e) => handleImageError(e, pkg.image)}
+                              sizes="(max-width: 767px) 100vw, 360px"
                             />
                             <span
                               className="position-absolute top-0 end-0 m-2 badge rounded-pill px-2 py-1"

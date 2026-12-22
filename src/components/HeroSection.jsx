@@ -1,8 +1,7 @@
 import React from 'react';
 import { CalendarDays, UtensilsCrossed, Sparkles, Award } from 'lucide-react';
-import { MEDIA_ASSETS } from '../data/cateringData';
-import { handleImageError } from '../utils/assetFallback';
 import { useLanguage } from '../i18n/LanguageContext';
+import SmartImage from './SmartImage';
 
 export default function HeroSection() {
   const { t } = useLanguage();
@@ -81,11 +80,12 @@ export default function HeroSection() {
             <div className="hero-visual-stack">
               <div className="hero-depth-backplate" aria-hidden="true" />
               <div className="hero-main-card">
-                <img
-                  src={MEDIA_ASSETS.hero}
+                <SmartImage
+                  assetKey="hero"
                   alt={t.hero.imageAlt}
                   className="hero-main-img"
-                  onError={(e) => handleImageError(e, 'hero-wedding-moment.jpg')}
+                  sizes="(max-width: 991px) 100vw, 600px"
+                  priority
                 />
               </div>
 
